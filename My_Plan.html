@@ -1,0 +1,3573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Персональное руководство по снижению веса</title>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-sidebar: #1e293b;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-sidebar: #e2e8f0;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-light: #dbeafe;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --green: #10b981;
+  --green-bg: #ecfdf5;
+  --green-border: #a7f3d0;
+  --yellow: #f59e0b;
+  --yellow-bg: #fffbeb;
+  --yellow-border: #fde68a;
+  --red: #ef4444;
+  --red-bg: #fef2f2;
+  --red-border: #fecaca;
+  --blue: #3b82f6;
+  --blue-bg: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #8b5cf6;
+  --purple-bg: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --orange: #f97316;
+  --orange-bg: #fff7ed;
+  --orange-border: #fed7aa;
+  --progress-bg: #e2e8f0;
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #94a3b8;
+  --card-bg: #ffffff;
+  --section-header-bg: #f8fafc;
+  --toc-bg: #ffffff;
+  --hero-bg: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+  --hero-text: #ffffff;
+  --code-bg: #f1f5f9;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-sidebar: #0f172a;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-light: #1e3a5f;
+  --border: #334155;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --green-bg: #052e16;
+  --green-border: #166534;
+  --yellow-bg: #451a03;
+  --yellow-border: #92400e;
+  --red-bg: #450a0a;
+  --red-border: #991b1b;
+  --blue-bg: #1e3a5f;
+  --blue-border: #1e40af;
+  --purple-bg: #2e1065;
+  --purple-border: #6d28d9;
+  --orange-bg: #431407;
+  --orange-border: #c2410c;
+  --progress-bg: #334155;
+  --scrollbar-track: #1e293b;
+  --scrollbar-thumb: #475569;
+  --card-bg: #1e293b;
+  --section-header-bg: #1e293b;
+  --toc-bg: #1e293b;
+  --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  --hero-text: #f8fafc;
+  --code-bg: #0f172a;
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 16px;
+  transition: background 0.3s, color 0.3s;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+
+/* ===== PROGRESS BAR ===== */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  z-index: 10001;
+  transition: width 0.1s;
+  width: 0%;
+}
+
+/* ===== TOOLBAR ===== */
+#toolbar {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 10000;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.3s, border 0.3s;
+}
+
+#toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+#menu-toggle:hover { background: var(--accent-light); }
+
+#toolbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+#toolbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+#search-box {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 8px 16px 8px 36px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+#search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+#search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+#search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 4px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+  display: none;
+  z-index: 100;
+}
+
+#search-results.active { display: block; }
+
+.search-result-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.search-result-item:hover { background: var(--accent-light); }
+
+.search-result-item:last-child { border-bottom: none; }
+
+.search-result-section {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.search-result-text {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.search-result-text mark {
+  background: var(--yellow-bg);
+  color: var(--text-primary);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+#toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tool-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tool-btn:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  overflow-y: auto;
+  z-index: 9999;
+  transition: transform 0.3s ease;
+  padding: 16px 0;
+}
+
+#sidebar-header {
+  padding: 0 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 8px;
+}
+
+#sidebar-header h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+}
+
+#sidebar-nav {
+  list-style: none;
+  padding: 0;
+}
+
+#sidebar-nav li {
+  margin: 0;
+}
+
+#sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  gap: 10px;
+}
+
+#sidebar-nav a:hover,
+#sidebar-nav a.active {
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  border-left-color: var(--accent);
+}
+
+#sidebar-nav a .nav-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ===== MAIN CONTENT ===== */
+#main {
+  margin-left: 280px;
+  margin-top: 60px;
+  min-height: calc(100vh - 60px);
+  transition: margin 0.3s;
+}
+
+/* ===== HERO / TITLE PAGE ===== */
+#hero {
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  padding: 80px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-icon {
+  font-size: 56px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+.hero-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-param {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+
+.hero-param-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+}
+
+.hero-param-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hero-scroll-hint {
+  margin-top: 40px;
+  color: rgba(255,255,255,0.4);
+  font-size: 13px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(-4px); }
+}
+
+/* ===== TABLE OF CONTENTS ===== */
+#toc {
+  background: var(--toc-bg);
+  padding: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+#toc h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+#toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+
+#toc a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+#toc a:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+#toc a .toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-primary);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* ===== SECTIONS ===== */
+#sections {
+  padding: 20px 40px 80px;
+}
+
+.section {
+  margin-bottom: 16px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+.section:hover {
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: var(--section-header-bg);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.section-header:hover {
+  background: var(--accent-light);
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-header h2 .sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.section-toggle {
+  font-size: 20px;
+  color: var(--text-secondary);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.section.open .section-toggle {
+  transform: rotate(180deg);
+}
+
+.section-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.section.open .section-body {
+  max-height: 20000px;
+}
+
+.section-content {
+  padding: 24px;
+  line-height: 1.8;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.section-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 28px 0 12px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.section-content h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  color: var(--text-secondary);
+}
+
+.section-content p {
+  margin-bottom: 14px;
+}
+
+.section-content ul, .section-content ol {
+  margin: 12px 0 16px 24px;
+}
+
+.section-content li {
+  margin-bottom: 6px;
+}
+
+.section-content strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-content a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.section-content a:hover {
+  text-decoration: underline;
+}
+
+.section-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* ===== BACK TO TOP BUTTON ===== */
+.back-to-top {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: var(--section-header-bg);
+  border-top: 1px solid var(--border);
+}
+
+.back-to-top button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.back-to-top button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* ===== COLOR CATEGORY BLOCKS ===== */
+.cat-green {
+  background: var(--green-bg);
+  border-left: 4px solid var(--green);
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 12px 0;
+}
+
+.cat-yellow {
+  background: var(--yellow-bg);
+  border-left: 4px solid var(--yellow);
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 12px 0;
+}
+
+.cat-red {
+  background: var(--red-bg);
+  border-left: 4px solid var(--red);
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 12px 0;
+}
+
+.cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.cat-green .cat-label { background: var(--green); color: #fff; }
+.cat-yellow .cat-label { background: var(--yellow); color: #fff; }
+.cat-red .cat-label { background: var(--red); color: #fff; }
+
+/* ===== ADVICE BLOCKS ===== */
+.advice-block {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  margin: 16px 0;
+  border-left: 4px solid;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.advice-block .advice-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.advice-block .advice-content {
+  flex: 1;
+}
+
+.advice-block .advice-title {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.advice-block .advice-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.advice-important { background: var(--blue-bg); border-color: var(--blue); }
+.advice-important .advice-title { color: var(--blue); }
+
+.advice-tip { background: var(--green-bg); border-color: var(--green); }
+.advice-tip .advice-title { color: var(--green); }
+
+.advice-error { background: var(--red-bg); border-color: var(--red); }
+.advice-error .advice-title { color: var(--red); }
+
+.advice-hack { background: var(--purple-bg); border-color: var(--purple); }
+.advice-hack .advice-title { color: var(--purple); }
+
+.advice-warning { background: var(--orange-bg); border-color: var(--orange); }
+.advice-warning .advice-title { color: var(--orange); }
+
+/* ===== TABLES ===== */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+thead th {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+tbody tr:hover {
+  background: var(--accent-light);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== FLOATING SCROLL TO TOP ===== */
+#float-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  transition: all 0.3s;
+}
+
+#float-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(59,130,246,0.5);
+}
+
+#float-top.visible {
+  display: flex;
+}
+
+/* ===== MOBILE OVERLAY ===== */
+#sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 9998;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+
+  #sidebar.open {
+    transform: translateX(0);
+  }
+
+  #sidebar-overlay.active {
+    display: block;
+  }
+
+  #main {
+    margin-left: 0;
+  }
+
+  #menu-toggle {
+    display: block;
+  }
+
+  #toolbar-title {
+    max-width: 150px;
+    font-size: 13px;
+  }
+
+  .tool-btn span.btn-text {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #hero {
+    padding: 50px 20px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+  }
+
+  .hero-params {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #toc {
+    padding: 24px 16px;
+  }
+
+  #toc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #sections {
+    padding: 12px 12px 60px;
+  }
+
+  .section-header {
+    padding: 14px 16px;
+  }
+
+  .section-header h2 {
+    font-size: 15px;
+  }
+
+  .section-content {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .tool-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  #search-input {
+    padding: 6px 12px 6px 32px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .hero-params {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-param {
+    padding: 12px;
+  }
+
+  .hero-param-value {
+    font-size: 15px;
+  }
+
+  #toolbar {
+    padding: 0 10px;
+  }
+
+  .tool-btn {
+    padding: 5px 6px;
+  }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  #progress-bar,
+  #toolbar,
+  #sidebar,
+  #sidebar-overlay,
+  #float-top,
+  .back-to-top,
+  .section-toggle,
+  #search-box {
+    display: none !important;
+  }
+
+  #main {
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  #hero {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 40px 20px !important;
+    page-break-after: avoid;
+  }
+
+  #hero::before, #hero::after {
+    display: none;
+  }
+
+  .hero-title { color: #000 !important; }
+  .hero-subtitle { color: #333 !important; }
+  .hero-param-label { color: #666 !important; }
+  .hero-param-value { color: #000 !important; }
+  .hero-param { border: 1px solid #ccc !important; background: #f9f9f9 !important; }
+
+  #toc { page-break-after: always; }
+
+  .section {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+
+  .section-body {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .section-header {
+    background: #f5f5f5 !important;
+  }
+
+  .section-content {
+    padding: 16px !important;
+  }
+
+  .advice-block { break-inside: avoid; }
+  .table-wrapper { break-inside: avoid; }
+  .cat-green, .cat-yellow, .cat-red { break-inside: avoid; }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- TOOLBAR -->
+<div id="toolbar">
+  <div id="toolbar-left">
+    <button id="menu-toggle" title="Меню">☰</button>
+    <span id="toolbar-title">Руководство по снижению веса</span>
+  </div>
+  <div id="toolbar-center">
+    <div id="search-box">
+      <span id="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Поиск по руководству..." autocomplete="off">
+      <div id="search-results"></div>
+    </div>
+  </div>
+  <div id="toolbar-right">
+    <button class="tool-btn" id="btn-expand-all" title="Раскрыть все">
+      <span>📖</span><span class="btn-text">Раскрыть</span>
+    </button>
+    <button class="tool-btn" id="btn-collapse-all" title="Свернуть все">
+      <span>📕</span><span class="btn-text">Свернуть</span>
+    </button>
+    <button class="tool-btn" id="btn-theme" title="Тёмная тема">
+      <span>🌙</span><span class="btn-text">Тема</span>
+    </button>
+    <button class="tool-btn" id="btn-print" title="Печать / PDF">
+      <span>🖨️</span><span class="btn-text">Печать</span>
+    </button>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar-overlay"></div>
+<aside id="sidebar">
+  <div id="sidebar-header">
+    <h3>Содержание</h3>
+  </div>
+  <nav>
+    <ul id="sidebar-nav">
+      <!-- Generated by JS -->
+    </ul>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <!-- HERO / TITLE PAGE -->
+  <section id="hero">
+    <div class="hero-content">
+      <span class="hero-icon">⚖️</span>
+      <h1 class="hero-title">Персональное руководство по снижению веса</h1>
+      <p class="hero-subtitle">Индивидуальная система питания, снижения веса и удержания результата</p>
+      <div class="hero-params">
+        <div class="hero-param">
+          <div class="hero-param-label">Пол</div>
+          <div class="hero-param-value">👨 Мужчина</div>
+        </div>
+        <div class="hero-param">
+          <div class="hero-param-label">Возраст</div>
+          <div class="hero-param-value">36 лет</div>
+        </div>
+        <div class="hero-param">
+          <div class="hero-param-label">Рост</div>
+          <div class="hero-param-value">178–179 см</div>
+        </div>
+        <div class="hero-param">
+          <div class="hero-param-label">Стартовый вес</div>
+          <div class="hero-param-value">89 кг</div>
+        </div>
+        <div class="hero-param">
+          <div class="hero-param-label">Целевой вес</div>
+          <div class="hero-param-value">76 кг</div>
+        </div>
+        <div class="hero-param">
+          <div class="hero-param-label">Основа</div>
+          <div class="hero-param-value">Питание, meal prep, бытовая активность</div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">↓ Прокрутите вниз для начала ↓</div>
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section id="toc">
+    <h2>📋 Содержание</h2>
+    <div id="toc-grid">
+      <!-- Generated by JS -->
+    </div>
+  </section>
+
+  <!-- SECTIONS -->
+  <div id="sections">
+    <!-- Generated by JS -->
+  </div>
+
+</div>
+
+<!-- FLOATING SCROLL TO TOP -->
+<button id="float-top" title="Наверх">↑</button>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== SECTION DATA =====
+  const sections = [
+    { num: 1, title: 'Раздел 1. Исходные данные и отправная точка' },
+    { num: 2, title: 'Раздел 2. Реалистичная цель похудения' },
+    { num: 3, title: 'Раздел 3. Почему появился лишний вес' },
+    { num: 4, title: 'Раздел 4. Основные правила питания' },
+    { num: 5, title: 'Раздел 5. Полный список продуктов' },
+    { num: 6, title: 'Раздел 6. Калорийность продуктов, которые важно знать наизусть' },
+    { num: 7, title: 'Раздел 7. Система Meal Prep под вашу жизнь' },
+    { num: 8, title: 'Раздел 8. Супы для похудения' },
+    { num: 9, title: 'Раздел 9. 20 базовых блюд для постоянного чередования' },
+    { num: 10, title: 'Раздел 10. Рецепты для постоянного использования' },
+    { num: 11, title: 'Раздел 11. Питание в командировках и рейсах' },
+    { num: 12, title: 'Раздел 12. Быстрые блюда, когда не успел приготовить' },
+    { num: 13, title: 'Раздел 13. Быстрые перекусы' },
+    { num: 14, title: 'Раздел 14. Сладости и десерты при похудении' },
+    { num: 15, title: 'Раздел 15. Алкоголь и похудение без полного отказа' },
+    { num: 16, title: 'Раздел 16. Что делать, если сорвался' },
+    { num: 17, title: 'Раздел 17. Что делать, если вес остановился' },
+    { num: 18, title: 'Раздел 18. Вечерний голод и поздние ужины' },
+    { num: 19, title: 'Раздел 19. Основные ошибки мужчин после 35 лет' },
+    { num: 20, title: 'Раздел 20. Подробное меню на 7 дней' },
+    { num: 21, title: 'Раздел 21. Подробное меню на 14 дней' },
+    { num: 22, title: 'Раздел 22. Список покупок на 1 неделю' },
+    { num: 23, title: 'Раздел 23. Список покупок на 2 недели' },
+    { num: 24, title: 'Раздел 24. План готовки на выходных' },
+    { num: 25, title: 'Раздел 25. Система похудения водителя' },
+    { num: 26, title: 'Раздел 26. Как удержать вес после похудения' },
+    { num: 27, title: 'Раздел 27. Психология голода и переедания' },
+    { num: 28, title: 'Раздел 28. Вода, чай, кофе и напитки' },
+    { num: 29, title: 'Раздел 29. Ходьба и бытовая активность без спорта' },
+    { num: 30, title: 'Раздел 30. Полный справочник продуктов' },
+    { num: 31, title: 'Раздел 31. Большой справочник калорийности продуктов и блюд' },
+    { num: 32, title: 'Раздел 32. 30 готовых завтраков' },
+    { num: 33, title: 'Раздел 33. 30 готовых обедов' },
+    { num: 34, title: 'Раздел 34. 30 готовых ужинов' },
+    { num: 35, title: 'Раздел 35. Персональный план похудения на 12 месяцев' }
+  ];
+
+  // ===== CONTENT DATA =====
+  const contentData = {
+    1: `
+      <h3>Основная информация</h3>
+      <p>Мужчина, 36 лет.</p>
+      <p>Рост: 178–179 см.</p>
+      <p>Текущий вес: 89 кг.</p>
+      <p>Целевой вес:</p>
+      <ul>
+        <li>минимальная цель — 76 кг;</li>
+        <li>оптимальная цель — 72–74 кг;</li>
+        <li>промежуточная цель — 80 кг.</li>
+      </ul>
+      <p>Работа связана с управлением автомобилем и складской деятельностью.</p>
+      <p>Особенности работы:</p>
+      <ul>
+        <li>длительное нахождение за рулём;</li>
+        <li>периодические командировки;</li>
+        <li>рабочие дни до 10–12 часов;</li>
+        <li>нерегулярная нагрузка;</li>
+        <li>иногда погрузочно-разгрузочные работы;</li>
+        <li>часть рабочего времени проходит сидя.</li>
+      </ul>
+      <hr>
+      <h3>Бытовые условия</h3>
+      <p>Для приготовления пищи доступны:</p>
+      <ul>
+        <li>кастрюля;</li>
+        <li>казан;</li>
+        <li>сковорода;</li>
+        <li>микроволновая печь.</li>
+      </ul>
+      <p>Отсутствует духовка.</p>
+      <p>Это означает, что рацион должен строиться вокруг блюд:</p>
+      <ul>
+        <li>варёных;</li>
+        <li>тушёных;</li>
+        <li>приготовленных в казане;</li>
+        <li>приготовленных на сковороде с минимальным количеством масла.</li>
+      </ul>
+      <hr>
+      <h3>Особенности образа жизни</h3>
+      <p>В настоящее время:</p>
+      <ul>
+        <li>активность ниже, чем в период успешного похудения;</li>
+        <li>регулярных тренировок нет;</li>
+        <li>иногда присутствуют прогулки;</li>
+        <li>основной инструмент снижения веса — питание.</li>
+      </ul>
+      <div class="advice-block advice-important">
+        <span class="advice-icon">💡</span>
+        <div class="advice-content">
+          <div class="advice-title">Важное преимущество</div>
+          <div class="advice-text">ранее уже был успешный опыт похудения. В 2022 году вес был снижен примерно с 85 до 76 кг без спортзала.</div>
+        </div>
+      </div>
+      <p>Основные инструменты тогда:</p>
+      <ul>
+        <li>много ходьбы;</li>
+        <li>ограничение времени приёма пищи;</li>
+        <li>более простое питание.</li>
+      </ul>
+      <p>Это означает, что организм уже демонстрировал способность снижать вес без экстремальных методов.</p>
+      <hr>
+      <h3>Сон</h3>
+      <p>Средний режим:</p>
+      <ul>
+        <li>сон с 23:00–01:00;</li>
+        <li>подъём в 08:00–10:00.</li>
+      </ul>
+      <p>Основная задача:</p>
+      <p>по возможности стремиться к 7–8 часам сна.</p>
+      <p>Недостаток сна напрямую связан с:</p>
+      <ul>
+        <li>усилением аппетита;</li>
+        <li>повышением тяги к сладкому;</li>
+        <li>ухудшением контроля порций.</li>
+      </ul>
+      <hr>
+      <h3>Пищевые предпочтения</h3>
+      <p>Регулярно употребляются:</p>
+      <ul>
+        <li>курица;</li>
+        <li>яйца;</li>
+        <li>творог;</li>
+        <li>кефир;</li>
+        <li>греческий йогурт;</li>
+        <li>ряженка;</li>
+        <li>тунец;</li>
+        <li>скумбрия;</li>
+        <li>красная рыба;</li>
+        <li>гречка;</li>
+        <li>рис;</li>
+        <li>булгур;</li>
+        <li>картофель;</li>
+        <li>овощи;</li>
+        <li>супы.</li>
+      </ul>
+      <p>Не употребляются:</p>
+      <ul>
+        <li>печень;</li>
+        <li>сало;</li>
+        <li>сельдь.</li>
+      </ul>
+      <hr>
+      <h3>Медицинские особенности</h3>
+      <p>По результатам обследований:</p>
+      <p><strong>Колоноскопия:</strong></p>
+      <ul>
+        <li>без значимых патологий;</li>
+        <li>внутренний геморрой в стадии ремиссии.</li>
+      </ul>
+      <p><strong>ЭГДС:</strong></p>
+      <ul>
+        <li>эрозивная гастропатия;</li>
+        <li>эритематозная гастропатия.</li>
+      </ul>
+      <p>Практический вывод:</p>
+      <p>нежелательно злоупотреблять:</p>
+      <ul>
+        <li>алкоголем;</li>
+        <li>острой пищей;</li>
+        <li>большим количеством жареной еды;</li>
+        <li>длительными голодовками.</li>
+      </ul>
+    `,
+    2: `
+      <h3>Главная ошибка большинства людей</h3>
+      <p>Человек весом 89 кг ставит цель:</p>
+      <p>«Через два месяца весить 72 кг».</p>
+      <p>Проблема в том, что такой подход почти всегда заканчивается:</p>
+      <ul>
+        <li>срывом;</li>
+        <li>возвратом веса;</li>
+        <li>разочарованием.</li>
+      </ul>
+      <p>Поэтому цель разбивается на этапы.</p>
+      <hr>
+      <h3>Этап 1</h3>
+      <p><strong>89 → 85 кг</strong></p>
+      <p>Цель:</p>
+      <p>адаптация к новому режиму.</p>
+      <p>Задачи:</p>
+      <ul>
+        <li>убрать хаос в питании;</li>
+        <li>начать заготовки еды;</li>
+        <li>увеличить воду;</li>
+        <li>немного снизить алкоголь.</li>
+      </ul>
+      <p>Ожидаемый срок:</p>
+      <p>4–6 недель.</p>
+      <hr>
+      <h3>Этап 2</h3>
+      <p><strong>85 → 80 кг</strong></p>
+      <p>Самый важный этап.</p>
+      <p>Здесь появляются:</p>
+      <ul>
+        <li>заметные изменения фигуры;</li>
+        <li>уменьшение живота;</li>
+        <li>улучшение самочувствия.</li>
+      </ul>
+      <p>Срок:</p>
+      <p>6–10 недель.</p>
+      <hr>
+      <h3>Этап 3</h3>
+      <p><strong>80 → 76 кг</strong></p>
+      <p>Возвращение к весу, который уже удавалось удерживать ранее.</p>
+      <p>Срок:</p>
+      <p>6–8 недель.</p>
+      <hr>
+      <h3>Этап 4</h3>
+      <p><strong>76 → 72–74 кг</strong></p>
+      <p>Не обязательный этап.</p>
+      <p>Выполняется только если:</p>
+      <ul>
+        <li>самочувствие хорошее;</li>
+        <li>нет сильного голода;</li>
+        <li>вес продолжает снижаться комфортно.</li>
+      </ul>
+      <hr>
+      <h3>Реалистичный срок</h3>
+      <p><strong>89 → 76 кг</strong></p>
+      <p>примерно:</p>
+      <p>4–7 месяцев.</p>
+      <p><strong>89 → 72 кг</strong></p>
+      <p>примерно:</p>
+      <p>6–10 месяцев.</p>
+      <p>Это нормальная скорость.</p>
+    `,
+    3: `
+      <h3>Очень важно понимать причины</h3>
+      <p>Не для поиска виноватых.</p>
+      <p>А для понимания, что именно нужно менять.</p>
+      <hr>
+      <h3>Причина №1. Алкоголь</h3>
+      <p>Наиболее вероятный фактор.</p>
+      <p>Даже если питание в течение недели выглядит приемлемо.</p>
+      <p>Пример:</p>
+      <p>8 бутылок пива могут дать от 2000 до 3500 ккал.</p>
+      <p>Это эквивалент:</p>
+      <ul>
+        <li>полутора дней питания;</li>
+        <li>иногда двух дней дефицита калорий.</li>
+      </ul>
+      <p>Кроме того алкоголь:</p>
+      <ul>
+        <li>усиливает аппетит;</li>
+        <li>ухудшает контроль порций;</li>
+        <li>повышает тягу к жирной пище.</li>
+      </ul>
+      <hr>
+      <h3>Причина №2. Полуфабрикаты</h3>
+      <p>Наиболее заметные:</p>
+      <ul>
+        <li>пельмени;</li>
+        <li>куриные изделия в панировке;</li>
+        <li>готовые котлеты.</li>
+      </ul>
+      <p>Они обладают высокой калорийностью и относительно низкой сытостью.</p>
+      <hr>
+      <h3>Причина №3. Мало домашней еды</h3>
+      <p>Когда дома нет готовой еды:</p>
+      <p>мозг выбирает самый простой вариант:</p>
+      <ul>
+        <li>шаурма;</li>
+        <li>фастфуд;</li>
+        <li>полуфабрикаты.</li>
+      </ul>
+      <p>Поэтому заготовки еды — не удобство.</p>
+      <p>Это основной инструмент похудения.</p>
+      <hr>
+      <h3>Причина №4. Снижение активности</h3>
+      <p>В период похудения в 2022 году присутствовало:</p>
+      <p>10–15 тысяч шагов ежедневно.</p>
+      <p>Сейчас эта активность значительно ниже.</p>
+      <p>Даже без спортзала это создаёт разницу в сотни калорий в сутки.</p>
+      <hr>
+      <h3>Причина №5. Недостаток воды</h3>
+      <p>Текущие значения:</p>
+      <p>от 0,5 до 1,5 литров.</p>
+      <p>Для вашего веса желательно:</p>
+      <p>1,8–2,5 литра жидкости в сутки.</p>
+    `,
+    4: `
+      <h3>Это главные правила всей системы.</h3>
+      <p>Если соблюдать только их, вес уже будет снижаться.</p>
+      <hr>
+      <h3>Правило №1. Белок в каждом приёме пищи</h3>
+      <p>Каждый основной приём пищи должен содержать один из продуктов:</p>
+      <ul>
+        <li>курица;</li>
+        <li>индейка;</li>
+        <li>рыба;</li>
+        <li>яйца;</li>
+        <li>творог;</li>
+        <li>тунец;</li>
+        <li>мясо.</li>
+      </ul>
+      <p>Причина:</p>
+      <p>белок лучше всего контролирует голод.</p>
+      <hr>
+      <h3>Правило №2. Не бояться углеводов</h3>
+      <p>Можно:</p>
+      <ul>
+        <li>рис;</li>
+        <li>гречку;</li>
+        <li>картофель;</li>
+        <li>макароны;</li>
+        <li>булгур;</li>
+        <li>хлеб.</li>
+      </ul>
+      <p>Проблема не в них.</p>
+      <p>Проблема обычно в избытке калорий.</p>
+      <hr>
+      <h3>Правило №3. Не пить калории</h3>
+      <p>Минимизировать:</p>
+      <ul>
+        <li>сладкие напитки;</li>
+        <li>соки;</li>
+        <li>литры пива.</li>
+      </ul>
+      <p>Это один из самых простых способов создать дефицит калорий.</p>
+      <hr>
+      <h3>Правило №4. Не голодать днём</h3>
+      <p>Слишком лёгкий день часто приводит к перееданию вечером.</p>
+      <p>Поэтому лучше:</p>
+      <ul>
+        <li>нормально поесть днём;</li>
+        <li>чем сорваться ночью.</li>
+      </ul>
+      <hr>
+      <h3>Правило №5. Планировать питание заранее</h3>
+      <p>Каждое воскресенье должно быть понятно:</p>
+      <p>что будет съедено минимум до среды.</p>
+      <hr>
+      <h3>Правило №6. Не делать запрещённых продуктов</h3>
+      <p>Запреты плохо работают.</p>
+      <p>Лучше контролируемое количество.</p>
+      <p>Например:</p>
+      <ul>
+        <li>мороженое;</li>
+        <li>Kinder Pingui;</li>
+        <li>шаурма;</li>
+        <li>пельмени.</li>
+      </ul>
+    `,
+    5: `
+      <div class="cat-green">
+        <div class="cat-label">✅ Категория А. Основа рациона</div>
+        <p><strong>Можно есть постоянно.</strong></p>
+        <h4>Белковые продукты</h4>
+        <ul>
+          <li>куриная грудка;</li>
+          <li>куриное бедро без кожи;</li>
+          <li>индейка;</li>
+          <li>постная свинина;</li>
+          <li>говядина;</li>
+          <li>тунец;</li>
+          <li>скумбрия;</li>
+          <li>красная рыба;</li>
+          <li>минтай;</li>
+          <li>хек;</li>
+          <li>яйца;</li>
+          <li>творог;</li>
+          <li>греческий йогурт;</li>
+          <li>кефир;</li>
+          <li>ряженка.</li>
+        </ul>
+        <hr>
+        <h4>Крупы</h4>
+        <ul>
+          <li>гречка;</li>
+          <li>рис;</li>
+          <li>булгур;</li>
+          <li>овсянка;</li>
+          <li>макароны из твёрдых сортов.</li>
+        </ul>
+        <hr>
+        <h4>Овощи</h4>
+        <p>Практически любые:</p>
+        <ul>
+          <li>капуста;</li>
+          <li>морковь;</li>
+          <li>огурцы;</li>
+          <li>помидоры;</li>
+          <li>лук;</li>
+          <li>свёкла;</li>
+          <li>кабачки;</li>
+          <li>брокколи;</li>
+          <li>цветная капуста;</li>
+          <li>замороженные овощные смеси.</li>
+        </ul>
+        <hr>
+        <h4>Фрукты</h4>
+        <ul>
+          <li>яблоки;</li>
+          <li>бананы;</li>
+          <li>апельсины;</li>
+          <li>мандарины;</li>
+          <li>груши;</li>
+          <li>киви.</li>
+        </ul>
+        <hr>
+        <h4>Жиры</h4>
+        <ul>
+          <li>подсолнечное масло;</li>
+          <li>оливковое масло;</li>
+          <li>сливочное масло;</li>
+          <li>орехи в небольшом количестве.</li>
+        </ul>
+      </div>
+      <div class="cat-yellow">
+        <div class="cat-label">⚠️ Категория B. Ограниченно</div>
+        <p><strong>Можно регулярно, но контролируя объём.</strong></p>
+        <ul>
+          <li>сыр;</li>
+          <li>сметана;</li>
+          <li>хлеб;</li>
+          <li>пельмени;</li>
+          <li>сосиски;</li>
+          <li>колбаса;</li>
+          <li>мороженое;</li>
+          <li>сладкие йогурты;</li>
+          <li>сухофрукты.</li>
+        </ul>
+      </div>
+      <div class="cat-red">
+        <div class="cat-label">❌ Категория C. Редко</div>
+        <p><strong>Не запрещены. Но именно они чаще всего тормозят похудение.</strong></p>
+        <ul>
+          <li>чипсы;</li>
+          <li>сухарики;</li>
+          <li>сладкая газировка;</li>
+          <li>большие объёмы алкоголя;</li>
+          <li>майонезные салаты;</li>
+          <li>фастфуд несколько раз в неделю;</li>
+          <li>кондитерские изделия в больших количествах.</li>
+        </ul>
+      </div>
+    `,
+    6: `
+      <h3>Этот раздел нужен не для подсчёта калорий</h3>
+      <p>Он нужен для того, чтобы понимать, где находятся основные источники лишней энергии.</p>
+      <p>Очень часто вес не уходит не потому, что человек ест слишком много еды.</p>
+      <p>А потому, что несколько продуктов дают огромную калорийность при маленьком объёме.</p>
+      <hr>
+      <h3>Масла</h3>
+      <h4>Сливочное масло</h4>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>5 г</td><td>38 ккал</td></tr>
+            <tr><td>10 г</td><td>75 ккал</td></tr>
+            <tr><td>20 г</td><td>150 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">💡</span>
+        <div class="advice-content">
+          <div class="advice-title">Практический вывод</div>
+          <div class="advice-text">10 г ежедневно — нормально. 30–40 г ежедневно уже начинают заметно влиять на похудение.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Подсолнечное масло</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>1 ч.л. (5 г)</td><td>45 ккал</td></tr>
+            <tr><td>1 ст.л. (15 г)</td><td>135 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Важно:</p>
+      <ul>
+        <li>масло — самый калорийный продукт на кухне.</li>
+        <li>1 столовая ложка масла почти равна:</li>
+        <li>двум яйцам;</li>
+        <li>большому яблоку и банану вместе.</li>
+      </ul>
+      <hr>
+      <h3>Сахар</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>1 ч.л.</td><td>20 ккал</td></tr>
+            <tr><td>2 ч.л.</td><td>40 ккал</td></tr>
+            <tr><td>5 ч.л.</td><td>100 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Если пить 4 кружки чая с двумя ложками сахара:</p>
+      <ul>
+        <li>160 ккал в день.</li>
+        <li>Почти 5000 ккал в месяц.</li>
+      </ul>
+      <hr>
+      <h3>Хлеб</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Продукт</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>1 кусок (30 г)</td><td>70–80 ккал</td></tr>
+            <tr><td>100 г хлеба</td><td>220–270 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Для похудения нормально:</p>
+      <ul>
+        <li>80–150 г хлеба в сутки.</li>
+      </ul>
+      <hr>
+      <h3>Сыр</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>20 г</td><td>60–80 ккал</td></tr>
+            <tr><td>40 г</td><td>120–160 ккал</td></tr>
+            <tr><td>100 г</td><td>300–400 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Поэтому сыр полезен.</p>
+      <ul>
+        <li>Но он не должен становиться самостоятельным перекусом.</li>
+      </ul>
+      <hr>
+      <h3>Сметана 10–15%</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>20 г</td><td>25–35 ккал</td></tr>
+            <tr><td>40 г</td><td>50–70 ккал</td></tr>
+            <tr><td>100 г</td><td>120–180 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Для борща и супов:</p>
+      <ul>
+        <li>20–40 г абсолютно нормально.</li>
+      </ul>
+      <hr>
+      <h3>Яйца</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>1 яйцо</td><td>70–80 ккал</td></tr>
+            <tr><td>2 яйца</td><td>140–160 ккал</td></tr>
+            <tr><td>4 яйца</td><td>280–320 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Одни из лучших продуктов для похудения.</p>
+      <hr>
+      <h3>Творог 5%</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>100 г</td><td>~120 ккал</td></tr>
+            <tr><td>200 г</td><td>~240 ккал</td></tr>
+            <tr><td>300 г</td><td>~360 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Один из лучших вечерних продуктов.</p>
+      <hr>
+      <h3>Тунец в собственном соку</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Количество</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>100 г</td><td>100–120 ккал</td></tr>
+            <tr><td>Банка 180 г</td><td>180–220 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Очень выгодный продукт по сытости.</p>
+      <hr>
+      <h3>Алкоголь — Пиво</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Объём</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>0.5 л</td><td>200–250 ккал</td></tr>
+            <tr><td>1 л</td><td>400–500 ккал</td></tr>
+            <tr><td>4 л</td><td>1600–2000 ккал</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="advice-block advice-warning">
+        <span class="advice-icon">⚠️</span>
+        <div class="advice-content">
+          <div class="advice-title">Важно</div>
+          <div class="advice-text">У большинства мужчин после 35 именно пиво становится главным препятствием для похудения.</div>
+        </div>
+      </div>
+    `,
+    7: `
+      <h3>Главная идея</h3>
+      <p>Вы не должны готовить каждый день.</p>
+      <p>Ваш образ жизни этого не позволяет.</p>
+      <p>Поэтому готовка должна происходить:</p>
+      <ul>
+        <li>1 раз в неделю полноценно;</li>
+        <li>1 раз среди недели по необходимости.</li>
+      </ul>
+      <hr>
+      <h3>Идеальная схема — Воскресенье</h3>
+      <h4>Готовим:</h4>
+      <p><strong>Белок</strong></p>
+      <ul>
+        <li>2 кг курицы</li>
+        <li>или</li>
+        <li>1 кг курицы + 1 кг индейки</li>
+      </ul>
+      <p><strong>Гарнир</strong></p>
+      <ul>
+        <li>500 г гречки</li>
+        <li>700 г риса</li>
+      </ul>
+      <p><strong>Суп</strong></p>
+      <ul>
+        <li>5 литров</li>
+      </ul>
+      <p><strong>Яйца</strong></p>
+      <ul>
+        <li>10–15 штук</li>
+      </ul>
+      <p><strong>Овощи</strong></p>
+      <ul>
+        <li>готовый салат или нарезка</li>
+      </ul>
+      <hr>
+      <h3>Результат</h3>
+      <p>Получается:</p>
+      <ul>
+        <li>4–5 дней готовой еды;</li>
+        <li>минимум соблазна заказать фастфуд;</li>
+        <li>минимум времени на кухне.</li>
+      </ul>
+      <hr>
+      <h3>Что хранить в морозилке всегда</h3>
+      <p>Стратегический запас:</p>
+      <ul>
+        <li>овощные смеси;</li>
+        <li>курица;</li>
+        <li>фарш;</li>
+        <li>рыба;</li>
+        <li>контейнер с готовым супом;</li>
+        <li>контейнер с пловом.</li>
+      </ul>
+      <hr>
+      <h3>Контейнерная система</h3>
+      <p>Лучше купить:</p>
+      <p>10–15 одинаковых контейнеров.</p>
+      <p>Тогда питание автоматически становится проще.</p>
+    `,
+    8: `
+      <h3>Супы очень недооценены</h3>
+      <p>Особенно для мужчин.</p>
+      <hr>
+      <h3>Почему супы помогают</h3>
+      <p>Они:</p>
+      <ul>
+        <li>дают объём;</li>
+        <li>хорошо насыщают;</li>
+        <li>содержат мало калорий на большой объём еды;</li>
+        <li>легко готовятся большими партиями.</li>
+      </ul>
+      <hr>
+      <h3>Куриный суп</h3>
+      <p>На 5 литров:</p>
+      <ul>
+        <li>курица 700 г</li>
+        <li>картофель 500 г</li>
+        <li>морковь 150 г</li>
+        <li>лук 150 г</li>
+      </ul>
+      <p>Калорийность:</p>
+      <p>примерно 50–70 ккал на 100 г.</p>
+      <p>Хранение:</p>
+      <p>4–5 дней.</p>
+      <p>Заморозка:</p>
+      <p>да.</p>
+      <hr>
+      <h3>Борщ</h3>
+      <p>На 5 литров:</p>
+      <ul>
+        <li>говядина 700 г</li>
+        <li>капуста 500 г</li>
+        <li>свёкла 400 г</li>
+        <li>картофель 500 г</li>
+        <li>морковь 150 г</li>
+        <li>лук 150 г</li>
+      </ul>
+      <p>Очень хорошо насыщает.</p>
+      <hr>
+      <h3>Гороховый суп</h3>
+      <p>Один из самых сытных.</p>
+      <p>Содержит:</p>
+      <ul>
+        <li>белок;</li>
+        <li>клетчатку.</li>
+      </ul>
+      <p>Отлично подходит зимой.</p>
+      <hr>
+      <h3>Рассольник</h3>
+      <p>Очень удобен для meal prep.</p>
+      <p>Особенно после выходных с алкоголем.</p>
+      <hr>
+      <h3>Щи</h3>
+      <p>Низкая калорийность.</p>
+      <p>Большой объём.</p>
+      <p>Отличный вариант для ужинов.</p>
+    `,
+    9: `
+      <h3>Если постоянно менять блюда, но использовать одни и те же продукты, диета становится намного легче.</h3>
+      <hr>
+      <h3>Завтраки</h3>
+      <ol>
+        <li>Омлет из 3 яиц</li>
+        <li>Омлет с сыром</li>
+        <li>Овсянка + яйца</li>
+        <li>Творог + банан</li>
+        <li>Творог + яблоко</li>
+        <li>Греческий йогурт + банан</li>
+      </ol>
+      <hr>
+      <h3>Обеды</h3>
+      <ol start="7">
+        <li>Курица + рис</li>
+        <li>Курица + гречка</li>
+        <li>Индейка + булгур</li>
+        <li>Плов</li>
+        <li>Тушёная капуста с мясом</li>
+        <li>Макароны с курицей</li>
+        <li>Тунец + рис</li>
+        <li>Борщ</li>
+        <li>Гороховый суп</li>
+      </ol>
+      <hr>
+      <h3>Ужины</h3>
+      <ol start="16">
+        <li>Рыба + овощи</li>
+        <li>Творог</li>
+        <li>Яйца + овощи</li>
+        <li>Курица + салат</li>
+        <li>Кефир + творог</li>
+      </ol>
+      <hr>
+      <p>Этих двадцати блюд достаточно для питания практически весь год.</p>
+    `,
+    10: `
+      <h3>Рецепт №1. Курица + рис + овощи</h3>
+      <h4>Ингредиенты на 4 порции</h4>
+      <ul>
+        <li>куриное бедро без кожи — 1 кг</li>
+        <li>рис сухой — 300 г</li>
+        <li>овощная смесь — 800 г</li>
+        <li>масло — 10 г</li>
+      </ul>
+      <h4>КБЖУ одной порции</h4>
+      <ul>
+        <li>Калории: ≈ 600 ккал</li>
+        <li>Белки: ≈ 42 г</li>
+        <li>Жиры: ≈ 18 г</li>
+        <li>Углеводы: ≈ 65 г</li>
+      </ul>
+      <h4>Время / Хранение / Разогрев</h4>
+      <ul>
+        <li>Время: 40 минут</li>
+        <li>Хранение: 4 дня</li>
+        <li>Заморозка: Да</li>
+        <li>Разогрев: Микроволновка 3–4 минуты</li>
+      </ul>
+      <hr>
+      <h3>Рецепт №2. Гречка с фаршем</h3>
+      <h4>Ингредиенты</h4>
+      <ul>
+        <li>фарш индейки — 800 г</li>
+        <li>гречка — 300 г</li>
+        <li>лук — 200 г</li>
+        <li>морковь — 150 г</li>
+      </ul>
+      <h4>На порцию</h4>
+      <ul>
+        <li>≈ 550 ккал</li>
+        <li>Белок: ≈ 38 г</li>
+        <li>Хранение: 4 дня</li>
+        <li>Заморозка: Да</li>
+      </ul>
+      <hr>
+      <h3>Рецепт №3. Ленивый плов</h3>
+      <h4>Ингредиенты</h4>
+      <ul>
+        <li>курица — 1 кг</li>
+        <li>рис — 400 г</li>
+        <li>морковь — 300 г</li>
+        <li>лук — 200 г</li>
+        <li>масло — 15 г</li>
+      </ul>
+      <h4>На порцию</h4>
+      <ul>
+        <li>≈ 650 ккал</li>
+        <li>Белок: ≈ 40 г</li>
+        <li>Хранение: 4 дня</li>
+        <li>Заморозка: Да</li>
+      </ul>
+      <hr>
+      <h3>Рецепт №4. Тунец с рисом</h3>
+      <h4>Ингредиенты</h4>
+      <ul>
+        <li>тунец в собственном соку — 2 банки</li>
+        <li>рис — 250 г</li>
+        <li>огурцы</li>
+        <li>помидоры</li>
+      </ul>
+      <h4>На порцию</h4>
+      <ul>
+        <li>≈ 450–500 ккал</li>
+        <li>Время: 15 минут</li>
+        <li>Подходит для командировок: Да.</li>
+      </ul>
+      <hr>
+      <h3>Рецепт №5. Вечерний творог</h3>
+      <h4>Ингредиенты</h4>
+      <ul>
+        <li>творог 250 г</li>
+        <li>банан 1 шт</li>
+      </ul>
+      <h4>КБЖУ</h4>
+      <ul>
+        <li>≈ 350–400 ккал</li>
+        <li>Белок: ≈ 30 г</li>
+        <li>Время приготовления: 1 минута</li>
+        <li>Хранение: не требуется</li>
+      </ul>
+    `,
+    11: `
+      <h3>Это один из самых важных разделов именно для вас.</h3>
+      <p>Большинство советов по похудению написаны для людей, которые:</p>
+      <ul>
+        <li>работают рядом с домом;</li>
+        <li>могут есть по расписанию;</li>
+        <li>имеют доступ к кухне.</li>
+      </ul>
+      <p>У водителя ситуация другая.</p>
+      <p>Поэтому здесь задача не сделать питание идеальным.</p>
+      <p>Задача — сделать его достаточно хорошим.</p>
+      <hr>
+      <h3>Главный принцип командировки</h3>
+      <p>Не искать идеальную еду.</p>
+      <p>Искать вариант лучше текущего.</p>
+      <p>Например:</p>
+      <p>если выбор между:</p>
+      <ul>
+        <li>шаурмой и курицей с рисом, то выбираем курицу.</li>
+      </ul>
+      <p>Если выбор между:</p>
+      <ul>
+        <li>чипсами и бананом, то выбираем банан.</li>
+      </ul>
+      <hr>
+      <h3>Минимальный набор еды в дорогу</h3>
+      <p>Если командировка на 1–3 дня.</p>
+      <p>Всегда желательно иметь:</p>
+      <p><strong>Белок</strong></p>
+      <ul>
+        <li>тунец в собственном соку;</li>
+        <li>варёные яйца;</li>
+        <li>творог;</li>
+        <li>греческий йогурт;</li>
+        <li>курицу в контейнере.</li>
+      </ul>
+      <p><strong>Углеводы</strong></p>
+      <ul>
+        <li>хлеб;</li>
+        <li>хлебцы;</li>
+        <li>бананы;</li>
+        <li>яблоки.</li>
+      </ul>
+      <p><strong>Напитки</strong></p>
+      <ul>
+        <li>вода;</li>
+        <li>чай без сахара;</li>
+        <li>минералка.</li>
+      </ul>
+      <hr>
+      <h3>Идеальный контейнер водителя</h3>
+      <p>Один контейнер:</p>
+      <ul>
+        <li>250 г курицы;</li>
+        <li>200 г риса;</li>
+        <li>200 г овощей.</li>
+      </ul>
+      <p>Примерно:</p>
+      <p>600–700 ккал.</p>
+      <p>Очень сытно.</p>
+      <hr>
+      <h3>Если есть только заправка</h3>
+      <p>Приоритет:</p>
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">✅</span>
+        <div class="advice-content">
+          <div class="advice-title">Хорошо</div>
+          <div class="advice-text">яйца; йогурт; творог; бананы; яблоки.</div>
+        </div>
+      </div>
+      <div class="advice-block advice-warning">
+        <span class="advice-icon">⚠️</span>
+        <div class="advice-content">
+          <div class="advice-title">Допустимо</div>
+          <div class="advice-text">сэндвич с курицей; шаурма с курицей.</div>
+        </div>
+      </div>
+      <div class="advice-block advice-error">
+        <span class="advice-icon">❌</span>
+        <div class="advice-content">
+          <div class="advice-title">Нежелательно</div>
+          <div class="advice-text">хот-доги; чипсы; сладкая газировка.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Если приходится есть в кафе</h3>
+      <p>Выбираем:</p>
+      <ul>
+        <li>суп;</li>
+        <li>мясо;</li>
+        <li>гарнир;</li>
+        <li>салат.</li>
+      </ul>
+      <p>Не выбираем:</p>
+      <ul>
+        <li>двойные порции соусов;</li>
+        <li>жареные закуски;</li>
+        <li>десерт и алкоголь одновременно.</li>
+      </ul>
+    `,
+    12: `
+      <h3>Главная ошибка:</h3>
+      <p>если дома нет еды, начинается питание случайными продуктами.</p>
+      <p>Поэтому нужен список экстренных вариантов.</p>
+      <hr>
+      <h3>Вариант №1</h3>
+      <p>Творог 250 г + банан</p>
+      <p>Время: 1 минута.</p>
+      <hr>
+      <h3>Вариант №2</h3>
+      <p>Банка тунца + хлеб</p>
+      <p>Время: 2 минуты.</p>
+      <hr>
+      <h3>Вариант №3</h3>
+      <p>4 варёных яйца + помидор</p>
+      <p>Время: 2 минуты.</p>
+      <hr>
+      <h3>Вариант №4</h3>
+      <p>Кефир 500 мл + банан</p>
+      <p>Время: 30 секунд.</p>
+      <hr>
+      <h3>Вариант №5</h3>
+      <p>Греческий йогурт + яблоко</p>
+      <p>Время: 1 минута.</p>
+      <hr>
+      <h3>Вариант №6</h3>
+      <p>Замороженные овощи + тунец</p>
+      <p>Овощи в микроволновку.</p>
+      <p>Время: 7 минут.</p>
+      <hr>
+      <h3>Вариант №7</h3>
+      <p>Готовая курица-гриль + овощи</p>
+      <p>Снять большую часть кожи.</p>
+      <hr>
+      <h3>Вариант №8</h3>
+      <p>Консервированная фасоль + курица</p>
+      <p>Очень сытно.</p>
+      <hr>
+      <h3>Вариант №9</h3>
+      <p>Омлет из 4 яиц</p>
+      <p>5 минут.</p>
+      <hr>
+      <h3>Вариант №10</h3>
+      <p>Творог + греческий йогурт</p>
+      <p>Очень хороший поздний ужин.</p>
+    `,
+    13: `
+      <h3>Цель перекуса:</h3>
+      <p>не набить желудок.</p>
+      <p>Цель:</p>
+      <p>не допустить переедания вечером.</p>
+      <hr>
+      <h3>Лучшие перекусы</h3>
+      <ul>
+        <li><strong>Творог</strong>: 150–200 г.</li>
+        <li><strong>Банан</strong>: 1 штука.</li>
+        <li><strong>Яблоко</strong>: 1–2 штуки.</li>
+        <li><strong>Яйца</strong>: 2–3 штуки.</li>
+        <li><strong>Йогурт без сахара</strong>: 150–250 г.</li>
+        <li><strong>Кефир</strong>: 250–500 мл.</li>
+        <li><strong>Тунец</strong>: Половина банки.</li>
+        <li><strong>Сыр</strong>: 20–30 г.</li>
+        <li><strong>Апельсин</strong>: 1 штука.</li>
+        <li><strong>Морковь</strong>: 100–200 г.</li>
+      </ul>
+      <hr>
+      <div class="advice-block advice-warning">
+        <span class="advice-icon">⚠️</span>
+        <div class="advice-content">
+          <div class="advice-title">Перекусы, которые кажутся полезными, но легко переедаются</div>
+          <div class="advice-text">орехи; сухофрукты; гранола; мюсли; фитнес-батончики.</div>
+        </div>
+      </div>
+    `,
+    14: `
+      <h3>Очень важный раздел.</h3>
+      <p>Потому что попытка полностью отказаться от сладкого часто заканчивается срывом.</p>
+      <hr>
+      <h3>Главное правило</h3>
+      <p>Сладости не запрещены.</p>
+      <p>Они должны быть запланированы.</p>
+      <hr>
+      <h3>Kinder Pingui</h3>
+      <p>Одна штука: примерно 130–140 ккал.</p>
+      <p>Нормально: 1 штука после еды.</p>
+      <p>Не натощак.</p>
+      <hr>
+      <h3>Мороженое</h3>
+      <p>Нормально: 70–120 г.</p>
+      <p>1–2 раза в неделю.</p>
+      <hr>
+      <h3>Шоколад</h3>
+      <p>Тёмный: 20–30 г.</p>
+      <hr>
+      <h3>Зефир</h3>
+      <p>1–2 штуки.</p>
+      <hr>
+      <h3>Мармелад</h3>
+      <p>30–50 г.</p>
+      <hr>
+      <h3>Что лучше не покупать домой</h3>
+      <p>Потому что сложно контролировать.</p>
+      <ul>
+        <li>большие упаковки конфет;</li>
+        <li>печенье;</li>
+        <li>вафли;</li>
+        <li>шоколадные пасты.</li>
+      </ul>
+      <hr>
+      <h3>Правило сладостей</h3>
+      <p>Лучше:</p>
+      <p>каждый день по 150 ккал сладкого,</p>
+      <p>чем раз в неделю срыв на 1500 ккал.</p>
+    `,
+    15: `
+      <div class="advice-block advice-important">
+        <span class="advice-icon">🔥</span>
+        <div class="advice-content">
+          <div class="advice-title">Самая важная глава лично для вас</div>
+          <div class="advice-text">Потому что сейчас алкоголь вероятно создаёт больше проблем, чем хлеб, сыр или картошка.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Главный принцип</h3>
+      <p>Цель не бросить пить.</p>
+      <p>Цель уменьшить ущерб.</p>
+      <hr>
+      <h3>Самые частые ошибки</h3>
+      <p><strong>Ошибка №1: Не есть перед алкоголем.</strong></p>
+      <p>В результате:</p>
+      <ul>
+        <li>сильный голод;</li>
+        <li>переедание;</li>
+        <li>огромное количество закусок.</li>
+      </ul>
+      <p><strong>Ошибка №2: Смешивать напитки.</strong></p>
+      <p>Например: пиво; водка; виски.</p>
+      <p>Это почти всегда приводит к перебору.</p>
+      <p><strong>Ошибка №3: Пить до утра.</strong></p>
+      <p>Чем дольше продолжается застолье: тем больше калорий.</p>
+      <hr>
+      <h3>Что делать перед употреблением алкоголя</h3>
+      <p>За 1–2 часа:</p>
+      <p>съесть полноценную еду.</p>
+      <p>Например: курица; рис; овощи.</p>
+      <hr>
+      <h3>Лучшие закуски</h3>
+      <ul>
+        <li>мясо;</li>
+        <li>курица;</li>
+        <li>яйца;</li>
+        <li>овощи.</li>
+      </ul>
+      <h3>Худшие закуски</h3>
+      <ul>
+        <li>чипсы;</li>
+        <li>сухарики;</li>
+        <li>орешки пачками;</li>
+        <li>картофель фри.</li>
+      </ul>
+      <hr>
+      <h3>Если пьёте пиво</h3>
+      <p>Самая реалистичная стратегия:</p>
+      <p>не увеличивать количество еды вместе с пивом.</p>
+      <hr>
+      <h3>После алкоголя</h3>
+      <p>Не устраивать:</p>
+      <ul>
+        <li>голодовку;</li>
+        <li>наказание тренировками.</li>
+      </ul>
+      <p>На следующий день:</p>
+      <ul>
+        <li>вода;</li>
+        <li>суп;</li>
+        <li>обычное питание.</li>
+      </ul>
+      <hr>
+      <h3>Реалистичная цель на первый этап похудения</h3>
+      <p>Не отказ от алкоголя.</p>
+      <p>А уменьшение общего количества на 30–50%.</p>
+      <p>Даже это может дать больше результата, чем покупка любых БАДов или абонемента в спортзал.</p>
+      <hr>
+      <h3>Вывод по разделам 11–15</h3>
+      <p>Для вашего образа жизни самые важные инструменты:</p>
+      <ol>
+        <li>Заготовки еды на выходных.</li>
+        <li>Контейнеры в дорогу.</li>
+        <li>Простые белковые перекусы.</li>
+        <li>Контролируемые сладости.</li>
+        <li>Уменьшение алкоголя без жёстких запретов.</li>
+      </ol>
+      <p>Именно эти пять вещей дадут больше результата, чем любые «жиросжигатели» или модные диеты.</p>
+    `,
+    16: `
+      <div class="advice-block advice-important">
+        <span class="advice-icon">⚡</span>
+        <div class="advice-content">
+          <div class="advice-title">Один из самых важных разделов</div>
+          <div class="advice-text">Потому что похудение обычно заканчивается не из-за срыва. Оно заканчивается из-за неправильной реакции на срыв.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Что считается срывом</h3>
+      <p>Срыв — это не:</p>
+      <ul>
+        <li>один кусок торта;</li>
+        <li>одна шаурма;</li>
+        <li>один вечер с алкоголем;</li>
+        <li>один день переедания.</li>
+      </ul>
+      <p>Срыв — это когда один плохой день превращается в плохую неделю.</p>
+      <hr>
+      <h3>Реальный пример</h3>
+      <p>Пятница: пиво; закуски; переедание.</p>
+      <p>Суббота: вес +2 кг.</p>
+      <p>Большинство людей думают: “Всё пропало.” И продолжают есть дальше.</p>
+      <hr>
+      <h3>Что происходит на самом деле</h3>
+      <p>За одну ночь невозможно набрать 2 кг жира.</p>
+      <p>Для этого нужно получить примерно: 14000–16000 лишних ккал.</p>
+      <p>Обычно прибавка после алкоголя — это:</p>
+      <ul>
+        <li>вода;</li>
+        <li>соль;</li>
+        <li>наполненный кишечник.</li>
+      </ul>
+      <hr>
+      <h3>Правильный алгоритм после срыва</h3>
+      <p><strong>Шаг 1:</strong> Ничего не компенсировать. Не нужно: голодать; пропускать еду; наказывать себя.</p>
+      <p><strong>Шаг 2:</strong> Вернуться к обычному рациону. Уже со следующего приёма пищи. Не с понедельника. Не через неделю. А сразу.</p>
+      <p><strong>Шаг 3:</strong> Увеличить воду. Ориентир: 2–3 литра жидкости. Особенно после алкоголя.</p>
+      <p><strong>Шаг 4:</strong> Добавить движение. Например: прогулка 30–60 минут; дополнительные 3000–5000 шагов.</p>
+      <hr>
+      <h3>Правило 90%</h3>
+      <p>Если 90% питания хорошие, 10% ошибок не имеют значения.</p>
+    `,
+    17: `
+      <h3>Рано или поздно это происходит у всех.</h3>
+      <p>Особенно после 35 лет.</p>
+      <hr>
+      <h3>Когда действительно есть плато</h3>
+      <p>Не когда вес стоит 3 дня.</p>
+      <p>И не когда стоит неделю.</p>
+      <p>Плато: это отсутствие снижения веса минимум 3 недели подряд.</p>
+      <hr>
+      <h3>Причина №1. Алкоголь</h3>
+      <p>Первая вещь, которую нужно проверить.</p>
+      <p>Очень часто проблема именно здесь.</p>
+      <hr>
+      <h3>Причина №2. Размер порций вырос</h3>
+      <p>Типичная ситуация.</p>
+      <p>Человек начинает худеть.</p>
+      <p>Потом расслабляется.</p>
+      <p>Порции постепенно увеличиваются.</p>
+      <hr>
+      <h3>Причина №3. Меньше движения</h3>
+      <p>Вес снизился.</p>
+      <p>Активность снизилась.</p>
+      <p>Расход энергии уменьшился.</p>
+      <hr>
+      <h3>Что делать</h3>
+      <p>Проверять по порядку:</p>
+      <ul>
+        <li>Алкоголь ↓</li>
+        <li>Сладости ↓</li>
+        <li>Размер порций ↓</li>
+        <li>Активность</li>
+      </ul>
+      <hr>
+      <h3>Что НЕ делать</h3>
+      <p>Не снижать питание до:</p>
+      <ul>
+        <li>1200 ккал;</li>
+        <li>1400 ккал;</li>
+        <li>экстремальных диет.</li>
+      </ul>
+      <p>Для мужчины вашего роста это плохая идея.</p>
+    `,
+    18: `
+      <h3>Это один из главных факторов переедания.</h3>
+      <hr>
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">💡</span>
+        <div class="advice-content">
+          <div class="advice-title">Важный факт</div>
+          <div class="advice-text">Вечерний голод часто появляется не вечером. Он появляется утром.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Типичный сценарий</h3>
+      <p>Завтрак: чай.</p>
+      <p>Обед: что попало.</p>
+      <p>Вечер: огромный голод.</p>
+      <p>Поэтому задача:</p>
+      <p>есть достаточно днём.</p>
+      <hr>
+      <h3>Лучшие продукты для позднего ужина</h3>
+      <ul>
+        <li><strong>Творог</strong>: 200–300 г.</li>
+        <li><strong>Кефир</strong>: 500 мл.</li>
+        <li><strong>Омлет</strong>: 2–4 яйца.</li>
+        <li><strong>Тунец</strong>: 1 банка.</li>
+        <li><strong>Курица</strong>: 150–250 г.</li>
+      </ul>
+      <hr>
+      <h3>Что делать, если хочется есть перед сном</h3>
+      <p>Сначала выпить: 300–500 мл воды.</p>
+      <p>Подождать 15 минут.</p>
+      <p>Если голод остался — поесть белковую еду.</p>
+      <hr>
+      <h3>Что лучше не делать</h3>
+      <p>Не заедать голод:</p>
+      <ul>
+        <li>печеньем;</li>
+        <li>конфетами;</li>
+        <li>хлебом с маслом.</li>
+      </ul>
+      <p>Потому что через час голод часто возвращается.</p>
+    `,
+    19: `
+      <div class="advice-block advice-error">
+        <span class="advice-icon">⛔</span>
+        <div class="advice-content">
+          <div class="advice-title">Основные ошибки мужчин после 35 лет</div>
+          <div class="advice-text">Чтение этого раздела поможет избежать типичных провалов.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Ошибка №1</h3>
+      <p>Пытаться худеть как в 20 лет.</p>
+      <p>Организм уже работает иначе.</p>
+      <p>Нужна системность.</p>
+      <hr>
+      <h3>Ошибка №2</h3>
+      <p>Недооценивать алкоголь</p>
+      <p>Очень часто: пиво; закуски; выходные дают больше калорий, чем всё питание среди недели.</p>
+      <hr>
+      <h3>Ошибка №3</h3>
+      <p>Мало белка</p>
+      <p>Человек ест: хлеб; картошку; макароны. Но мало: мяса; рыбы; яиц; творога.</p>
+      <hr>
+      <h3>Ошибка №4</h3>
+      <p>Слишком жёсткая диета</p>
+      <p>Неделю держится. Потом срыв.</p>
+      <hr>
+      <h3>Ошибка №5</h3>
+      <p>Пытаться убрать всё любимое</p>
+      <p>Запрет: сладкого; хлеба; сыра; алкоголя. Обычно работает недолго.</p>
+      <hr>
+      <h3>Ошибка №6</h3>
+      <p>Отсутствие заготовок еды</p>
+      <p>Это особенно актуально для вас.</p>
+      <p>Если дома нет еды — появляется: шаурма; доставка; полуфабрикаты.</p>
+      <hr>
+      <h3>Ошибка №7</h3>
+      <p>Игнорирование сна</p>
+      <p>Недосып усиливает: аппетит; тягу к сладкому; тягу к алкоголю.</p>
+      <hr>
+      <h3>Ошибка №8</h3>
+      <p>Взвешивание каждый день с эмоциями</p>
+      <p>Вес постоянно колеблется.</p>
+      <p>Смотреть нужно на тенденцию.</p>
+    `,
+    20: `
+      <h3>Цель:</h3>
+      <p>простое меню. Без подсчёта калорий. С ориентиром примерно: 2000–2200 ккал.</p>
+      <hr>
+      <h3>День 1</h3>
+      <p><strong>Завтрак:</strong> Омлет (3 яйца + 30 г сыра). 2 куска хлеба. Чай.</p>
+      <p><strong>Обед:</strong> Курица 250 г. Рис 200 г готового. Овощи.</p>
+      <p><strong>Перекус:</strong> Творог 200 г.</p>
+      <p><strong>Ужин:</strong> Куриный суп. 2 куска хлеба.</p>
+      <hr>
+      <h3>День 2</h3>
+      <p><strong>Завтрак:</strong> Овсянка. 2 яйца.</p>
+      <p><strong>Обед:</strong> Гречка. Фарш индейки. Салат.</p>
+      <p><strong>Перекус:</strong> Банан. Йогурт.</p>
+      <p><strong>Ужин:</strong> Творог 250 г.</p>
+      <hr>
+      <h3>День 3</h3>
+      <p><strong>Завтрак:</strong> Творог. Банан.</p>
+      <p><strong>Обед:</strong> Плов. Овощи.</p>
+      <p><strong>Перекус:</strong> Яблоко.</p>
+      <p><strong>Ужин:</strong> Тунец. Салат. Хлеб.</p>
+      <hr>
+      <h3>День 4</h3>
+      <p><strong>Завтрак:</strong> Омлет. Хлеб.</p>
+      <p><strong>Обед:</strong> Борщ. Сметана. Хлеб.</p>
+      <p><strong>Перекус:</strong> Кефир.</p>
+      <p><strong>Ужин:</strong> Рыба. Картофель. Овощи.</p>
+      <hr>
+      <h3>День 5</h3>
+      <p><strong>Завтрак:</strong> Овсянка. Яйца.</p>
+      <p><strong>Обед:</strong> Булгур. Курица.</p>
+      <p><strong>Перекус:</strong> Творог.</p>
+      <p><strong>Ужин:</strong> Гороховый суп.</p>
+      <hr>
+      <h3>День 6</h3>
+      <p><strong>Завтрак:</strong> Творог. Яблоко.</p>
+      <p><strong>Обед:</strong> Тушёная капуста с мясом.</p>
+      <p><strong>Перекус:</strong> Йогурт.</p>
+      <p><strong>Ужин:</strong> Омлет из 4 яиц.</p>
+      <hr>
+      <h3>День 7</h3>
+      <p>Это не чит-день. Это контролируемый день.</p>
+      <p>Можно: шаурму; мороженое; Kinder Pingui; пиво в разумном количестве.</p>
+      <p>Но без принципа: “Сегодня можно всё.”</p>
+      <hr>
+      <h3>Итог первых 20 разделов</h3>
+      <p>На данном этапе у нас уже сформирован фундамент будущего руководства:</p>
+      <ul>
+        <li>расчёт цели;</li>
+        <li>причины набора веса;</li>
+        <li>питание; продукты; meal prep; рецепты;</li>
+        <li>командировки; алкоголь; сладости;</li>
+        <li>срывы; плато; вечерний голод;</li>
+        <li>ошибки; меню на неделю.</li>
+      </ul>
+    `,
+    21: `
+      <h3>Этот раздел нужен для двух целей:</h3>
+      <ol>
+        <li>Избавиться от ежедневного вопроса: «Что сегодня есть?»</li>
+        <li>Сделать питание максимально автоматическим.</li>
+      </ol>
+      <p>Главная идея:</p>
+      <p>не нужно каждый день есть разное.</p>
+      <p>Можно использовать 10–15 основных блюд и просто чередовать их.</p>
+      <hr>
+      <h3>Неделя 1</h3>
+      <p>(Дни 1–7 уже описаны ранее)</p>
+      <hr>
+      <h3>Неделя 2</h3>
+      <h4>День 8</h4>
+      <p><strong>Завтрак:</strong> Омлет (4 яйца + 20 г сыра). Хлеб 60 г.</p>
+      <p><strong>Обед:</strong> Курица 250 г. Булгур 200 г. Овощи.</p>
+      <p><strong>Перекус:</strong> Йогурт.</p>
+      <p><strong>Ужин:</strong> Творог 250 г.</p>
+      <hr>
+      <h4>День 9</h4>
+      <p><strong>Завтрак:</strong> Овсянка. 2 яйца.</p>
+      <p><strong>Обед:</strong> Гороховый суп. Хлеб.</p>
+      <p><strong>Перекус:</strong> Банан.</p>
+      <p><strong>Ужин:</strong> Тунец. Огурцы. Помидоры.</p>
+      <hr>
+      <h4>День 10</h4>
+      <p><strong>Завтрак:</strong> Творог. Яблоко.</p>
+      <p><strong>Обед:</strong> Плов.</p>
+      <p><strong>Перекус:</strong> Кефир.</p>
+      <p><strong>Ужин:</strong> Омлет.</p>
+      <hr>
+      <h4>День 11</h4>
+      <p><strong>Завтрак:</strong> Греческий йогурт. Банан.</p>
+      <p><strong>Обед:</strong> Гречка. Говядина.</p>
+      <p><strong>Перекус:</strong> Яблоко.</p>
+      <p><strong>Ужин:</strong> Куриный суп.</p>
+      <hr>
+      <h4>День 12</h4>
+      <p><strong>Завтрак:</strong> Овсянка.</p>
+      <p><strong>Обед:</strong> Макароны. Курица.</p>
+      <p><strong>Перекус:</strong> Творог.</p>
+      <p><strong>Ужин:</strong> Рыба. Овощи.</p>
+      <hr>
+      <h4>День 13</h4>
+      <p><strong>Завтрак:</strong> Омлет.</p>
+      <p><strong>Обед:</strong> Тушёная капуста с мясом.</p>
+      <p><strong>Перекус:</strong> Йогурт.</p>
+      <p><strong>Ужин:</strong> Творог.</p>
+      <hr>
+      <h4>День 14</h4>
+      <p>Гибкий день.</p>
+      <p>Можно включить: шаурму; мороженое; любимое блюдо.</p>
+      <p>Но без переедания.</p>
+    `,
+    22: `
+      <h3>Для одного человека.</h3>
+      <hr>
+      <h3>Белковые продукты</h3>
+      <ul>
+        <li>Курица — 2 кг</li>
+        <li>Фарш индейки — 1 кг</li>
+        <li>Яйца — 20 шт</li>
+        <li>Творог — 2 кг</li>
+        <li>Тунец — 4 банки</li>
+        <li>Кефир — 3 литра</li>
+        <li>Греческий йогурт — 1 кг</li>
+      </ul>
+      <hr>
+      <h3>Крупы</h3>
+      <ul>
+        <li>Рис — 1 кг</li>
+        <li>Гречка — 1 кг</li>
+        <li>Булгур — 500 г</li>
+        <li>Овсянка — 500 г</li>
+      </ul>
+      <hr>
+      <h3>Овощи</h3>
+      <ul>
+        <li>Капуста — 1 кочан</li>
+        <li>Морковь — 1 кг</li>
+        <li>Лук — 1 кг</li>
+        <li>Огурцы — 1 кг</li>
+        <li>Помидоры — 1 кг</li>
+        <li>Свёкла — 1 кг</li>
+        <li>Картофель — 2 кг</li>
+      </ul>
+      <hr>
+      <h3>Фрукты</h3>
+      <ul>
+        <li>Бананы — 2 кг</li>
+        <li>Яблоки — 2 кг</li>
+        <li>Апельсины — 1 кг</li>
+      </ul>
+      <hr>
+      <h3>Дополнительно</h3>
+      <ul>
+        <li>Сметана</li>
+        <li>Сыр</li>
+        <li>Хлеб</li>
+        <li>Чай</li>
+        <li>Минеральная вода</li>
+      </ul>
+      <hr>
+      <h3>Средний бюджет</h3>
+      <p>Москва: примерно 4500–7000 рублей в неделю.</p>
+      <p>Что хорошо укладывается в обозначенный бюджет.</p>
+    `,
+    23: `
+      <h3>Удобен для крупных закупок.</h3>
+      <hr>
+      <h3>Белок</h3>
+      <ul>
+        <li>Курица — 4 кг</li>
+        <li>Фарш — 2 кг</li>
+        <li>Яйца — 40 шт</li>
+        <li>Творог — 4 кг</li>
+        <li>Тунец — 8 банок</li>
+        <li>Кефир — 6 литров</li>
+        <li>Йогурт — 2 кг</li>
+      </ul>
+      <hr>
+      <h3>Крупы</h3>
+      <ul>
+        <li>Рис — 2 кг</li>
+        <li>Гречка — 2 кг</li>
+        <li>Булгур — 1 кг</li>
+        <li>Овсянка — 1 кг</li>
+      </ul>
+      <hr>
+      <h3>Овощи</h3>
+      <p>Удвоить недельный список.</p>
+      <hr>
+      <h3>Морозилка</h3>
+      <p>Обязательно держать запас:</p>
+      <ul>
+        <li>курицы;</li>
+        <li>фарша;</li>
+        <li>овощных смесей;</li>
+        <li>рыбы.</li>
+      </ul>
+      <hr>
+      <h3>Стратегия</h3>
+      <p>Никогда не допускать ситуации:</p>
+      <p>“В холодильнике нечего есть.”</p>
+    `,
+    24: `
+      <div class="advice-block advice-important">
+        <span class="advice-icon">⏱️</span>
+        <div class="advice-content">
+          <div class="advice-title">Это один из самых важных разделов</div>
+          <div class="advice-text">Он экономит десятки часов в месяц.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Цель</h3>
+      <p>За 3 часа приготовить питание почти на всю неделю.</p>
+      <hr>
+      <h3>Подготовка</h3>
+      <p>Контейнеры: 10–15 штук.</p>
+      <hr>
+      <h3>Шаг 1</h3>
+      <p>Ставим вариться яйца. 15 штук.</p>
+      <p>Время: 15 минут.</p>
+      <hr>
+      <h3>Шаг 2</h3>
+      <p>Ставим суп. Например: куриный или борщ. 5 литров.</p>
+      <p>Время: 60–90 минут.</p>
+      <hr>
+      <h3>Шаг 3</h3>
+      <p>Параллельно варим крупы.</p>
+      <ul>
+        <li>Рис: 500–700 г.</li>
+        <li>Гречка: 500 г.</li>
+      </ul>
+      <hr>
+      <h3>Шаг 4</h3>
+      <p>Готовим мясо. Например: 2 кг курицы. На сковороде или в казане.</p>
+      <hr>
+      <h3>Шаг 5</h3>
+      <p>Режем овощи. Или раскладываем готовые овощные смеси.</p>
+      <hr>
+      <h3>Шаг 6</h3>
+      <p>Раскладываем по контейнерам.</p>
+      <p>Получаем:</p>
+      <ul>
+        <li>обеды;</li>
+        <li>ужиные;</li>
+        <li>запас в морозилку.</li>
+      </ul>
+      <hr>
+      <h3>Что замораживать</h3>
+      <p>Лучше всего:</p>
+      <ul>
+        <li>супы;</li>
+        <li>плов;</li>
+        <li>курицу;</li>
+        <li>тушёную капусту.</li>
+      </ul>
+      <h3>Что не стоит замораживать</h3>
+      <ul>
+        <li>свежие овощи;</li>
+        <li>творог;</li>
+        <li>яйца в скорлупе.</li>
+      </ul>
+    `,
+    25: `
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">🚛</span>
+        <div class="advice-content">
+          <div class="advice-title">Этот раздел составлен специально под вашу профессию</div>
+          <div class="advice-text">Система похудения водителя.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Главная проблема водителя</h3>
+      <p>Не отсутствие спорта.</p>
+      <p>А непредсказуемость питания.</p>
+      <hr>
+      <h3>Проблема №1</h3>
+      <p>Большие интервалы между едой.</p>
+      <p>Решение: возить с собой: банан; яйца; творог; тунец.</p>
+      <hr>
+      <h3>Проблема №2</h3>
+      <p>Заправки.</p>
+      <p>Правило: сначала искать: творог; йогурт; яйца; воду. Только потом смотреть на остальное.</p>
+      <hr>
+      <h3>Проблема №3</h3>
+      <p>Шаурма.</p>
+      <p><strong>Когда можно:</strong> Если выбора нет.</p>
+      <p><strong>Как сделать лучше:</strong> Выбирать: куриную; без дополнительного соуса; без картошки фри.</p>
+      <hr>
+      <h3>Проблема №4</h3>
+      <p>Еда ночью.</p>
+      <p><strong>Если приехали домой поздно.</strong></p>
+      <p>Лучшие варианты: творог; омлет; тунец; кефир.</p>
+      <hr>
+      <h3>Проблема №5</h3>
+      <p>Длительная смена 10–12 часов.</p>
+      <p><strong>Оптимально:</strong></p>
+      <ul>
+        <li>Завтрак дома</li>
+        <li>Контейнер №1 — Обед</li>
+        <li>Контейнер №2 — Ужин</li>
+        <li>Перекус — Банан или йогурт</li>
+      </ul>
+      <hr>
+      <h3>Месячная стратегия</h3>
+      <p>Если каждую неделю:</p>
+      <ul>
+        <li>готовить в воскресенье;</li>
+        <li>уменьшать алкоголь;</li>
+        <li>держать дома запас еды;</li>
+        <li>не допускать сильного голода,</li>
+      </ul>
+      <p>то снижение веса с 89 кг до 76 кг становится вопросом времени, а не силы воли.</p>
+      <hr>
+      <h3>Итог после 25 разделов</h3>
+      <p>У нас уже есть практически полноценная система:</p>
+      <p>✅ цели и расчёты ✅ продукты ✅ рецепты ✅ meal prep ✅ супы ✅ алкоголь ✅ сладости ✅ командировки ✅ срывы ✅ плато ✅ меню на 14 дней ✅ закупки ✅ готовка на неделю ✅ система питания водителя</p>
+    `,
+    26: `
+      <h3>Большинство людей думают, что главная задача — похудеть.</h3>
+      <p>На практике сложнее: не набрать вес обратно.</p>
+      <hr>
+      <h3>Главный принцип</h3>
+      <p>После достижения 76 кг диета не заканчивается.</p>
+      <p>Меняется только её строгость.</p>
+      <hr>
+      <h3>Почему вес возвращается</h3>
+      <p>Типичный сценарий:</p>
+      <p>Человек:</p>
+      <ul>
+        <li>похудел;</li>
+        <li>расслабился;</li>
+        <li>перестал контролировать питание.</li>
+      </ul>
+      <p>Через несколько месяцев: +5 кг</p>
+      <p>Через год: +10 кг</p>
+      <hr>
+      <h3>Самое важное правило</h3>
+      <p>После достижения цели нельзя возвращаться к привычкам, которые привели к 89 кг.</p>
+      <hr>
+      <h3>Правило контроля веса</h3>
+      <p>После похудения достаточно: взвешиваться 1 раз в неделю.</p>
+      <p>Например: каждое воскресенье утром.</p>
+      <hr>
+      <h3>Контрольный диапазон</h3>
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">✅</span>
+        <div class="advice-content">
+          <div class="advice-title">Идеальный диапазон</div>
+          <div class="advice-text">74–76 кг</div>
+        </div>
+      </div>
+      <div class="advice-block advice-warning">
+        <span class="advice-icon">⚠️</span>
+        <div class="advice-content">
+          <div class="advice-title">Допустимый диапазон</div>
+          <div class="advice-text">76–78 кг</div>
+        </div>
+      </div>
+      <div class="advice-block advice-error">
+        <span class="advice-icon">🚨</span>
+        <div class="advice-content">
+          <div class="advice-title">Тревожный диапазон</div>
+          <div class="advice-text">78+ кг. Если вес держится выше 78 кг более 2 недель: сразу возвращаемся к режиму снижения веса.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Никогда не ждать</h3>
+      <p>Многие ждут: 80 кг; 82 кг; 85 кг. И только потом начинают худеть.</p>
+      <p>Это ошибка.</p>
+      <hr>
+      <h3>Система удержания</h3>
+      <p>Достаточно сохранить:</p>
+      <ul>
+        <li>meal prep;</li>
+        <li>белок в каждом приёме пищи;</li>
+        <li>контроль алкоголя;</li>
+        <li>регулярное взвешивание.</li>
+      </ul>
+    `,
+    27: `
+      <h3>Очень часто проблема не в еде.</h3>
+      <p>Проблема в том, почему человек ест.</p>
+      <hr>
+      <h3>Существует 4 основных типа голода</h3>
+      <hr>
+      <h4>1. Физический голод</h4>
+      <p>Настоящий. Появляется постепенно. Обычно проходит после нормальной еды.</p>
+      <p><strong>Признаки:</strong> урчание; пустота в желудке; снижение энергии.</p>
+      <hr>
+      <h4>2. Голод от скуки</h4>
+      <p>Очень распространён. Особенно: дома вечером; в выходные.</p>
+      <p><strong>Признаки:</strong> Мысль: “Что бы пожевать?” А не: “Я хочу есть.”</p>
+      <hr>
+      <h4>3. Стрессовый голод</h4>
+      <p>Часто появляется после: тяжёлой смены; конфликтов; усталости.</p>
+      <p><strong>Признаки:</strong> Хочется не еды вообще. Хочется конкретно: сладкого; жирного; алкоголя.</p>
+      <hr>
+      <h4>4. Привычный голод</h4>
+      <p>Организм привык.</p>
+      <p>Например: каждый вечер в 22:00 чай и сладкое. Даже если энергии хватает.</p>
+      <hr>
+      <h3>Как бороться</h3>
+      <p>Первый вопрос: “Я действительно голоден?”</p>
+      <p>Если ответ неочевиден: выпить воды и подождать 15 минут.</p>
+      <hr>
+      <h3>Правило 20 минут</h3>
+      <p>Мозгу нужно время для насыщения.</p>
+      <p>Поэтому желательно есть медленнее.</p>
+      <hr>
+      <h3>Что помогает сильнее всего</h3>
+      <p>Для вашего случая:</p>
+      <ul>
+        <li>белок;</li>
+        <li>супы;</li>
+        <li>овощи;</li>
+        <li>достаточный обед.</li>
+      </ul>
+    `,
+    28: `
+      <h3>Этот раздел способен дать заметный результат без изменения еды.</h3>
+      <hr>
+      <h3>Вода</h3>
+      <p>Текущий уровень: примерно 0,5–1,5 литра.</p>
+      <p>Цель: 1,8–2,5 литра жидкости в сутки.</p>
+      <p>Не обязательно чистой воды. Можно учитывать: чай; минералку; воду с лимоном.</p>
+      <hr>
+      <h3>Почему вода помогает</h3>
+      <p>Иногда жажда воспринимается как голод.</p>
+      <hr>
+      <h3>Практическая схема</h3>
+      <ul>
+        <li>Утро: 500 мл</li>
+        <li>До обеда: 500 мл</li>
+        <li>После обеда: 500 мл</li>
+        <li>Вечер: 500 мл</li>
+      </ul>
+      <hr>
+      <h3>Чай</h3>
+      <p>Можно. Практически без ограничений.</p>
+      <p>Сахар: До 2–3 чайных ложек в день. Не критично.</p>
+      <hr>
+      <h3>Кофе</h3>
+      <p>Можно. Оптимально: 1–3 чашки.</p>
+      <hr>
+      <h3>Газировка</h3>
+      <p><strong>Без сахара:</strong> Можно умеренно.</p>
+      <p><strong>С сахаром:</strong> Желательно редко.</p>
+      <hr>
+      <h3>Соки</h3>
+      <p>Часто воспринимаются как полезные.</p>
+      <p>На практике содержат много сахара.</p>
+      <p>Лучше фрукт целиком.</p>
+      <hr>
+      <h3>Энергетики</h3>
+      <p>Нежелательно. Особенно при регулярном употреблении.</p>
+    `,
+    29: `
+      <div class="advice-block advice-important">
+        <span class="advice-icon">🚶‍♂️</span>
+        <div class="advice-content">
+          <div class="advice-title">Очень важный раздел</div>
+          <div class="advice-text">Потому что вы не планируете тренировки. И это нормально.</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Самый недооценённый инструмент похудения</h3>
+      <p>Ходьба.</p>
+      <hr>
+      <h3>Почему именно ходьба</h3>
+      <p>Она:</p>
+      <ul>
+        <li>не требует подготовки;</li>
+        <li>не требует зала;</li>
+        <li>не вызывает сильного голода;</li>
+        <li>легко вписывается в жизнь.</li>
+      </ul>
+      <hr>
+      <h3>Ваш успешный опыт</h3>
+      <p>В 2022 году: 10–15 тысяч шагов. Вес снижался.</p>
+      <p>Это очень важная информация.</p>
+      <hr>
+      <h3>Целевые значения</h3>
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">📊</span>
+        <div class="advice-content">
+          <div class="advice-title">Минимум</div>
+          <div class="advice-text">5000 шагов</div>
+        </div>
+      </div>
+      <div class="advice-block advice-important">
+        <span class="advice-icon">📊</span>
+        <div class="advice-content">
+          <div class="advice-title">Хорошо</div>
+          <div class="advice-text">7000–9000 шагов</div>
+        </div>
+      </div>
+      <div class="advice-block advice-hack">
+        <span class="advice-icon">🏆</span>
+        <div class="advice-content">
+          <div class="advice-title">Отлично</div>
+          <div class="advice-text">10000–12000 шагов</div>
+        </div>
+      </div>
+      <hr>
+      <h3>Не обязательно гулять час подряд</h3>
+      <p>Можно:</p>
+      <ul>
+        <li>парковаться дальше;</li>
+        <li>пройтись после еды;</li>
+        <li>сделать круг вокруг склада;</li>
+        <li>пройтись во время ожидания.</li>
+      </ul>
+      <hr>
+      <h3>Бытовая активность</h3>
+      <p>Тоже считается.</p>
+      <p>Например:</p>
+      <ul>
+        <li>уборка;</li>
+        <li>перенос коробок;</li>
+        <li>работа на складе;</li>
+        <li>подъём по лестнице.</li>
+      </ul>
+      <hr>
+      <h3>Важный вывод</h3>
+      <p>Для вас увеличение шагов даст больше пользы, чем попытка начать тяжёлые тренировки и бросить через две недели.</p>
+    `,
+    30: `
+      <h3>Этот раздел нужен для быстрых решений в магазине.</h3>
+      <hr>
+      <div class="cat-green">
+        <div class="cat-label">✅ ЗЕЛЁНАЯ КАТЕГОРИЯ — Основа питания</div>
+        <p><strong>Можно покупать без особых раздумий.</strong></p>
+        <h4>Белок</h4>
+        <ul><li>курица, индейка, говядина</li><li>тунец, минтай, хек</li><li>красная рыба, скумбрия</li><li>яйца, творог, кефир, греческий йогурт</li></ul>
+        <h4>Углеводы</h4>
+        <ul><li>рис, гречка, булгур, овсянка, картофель, макароны</li></ul>
+        <h4>Овощи</h4>
+        <ul><li>любые свежие, любые замороженные</li></ul>
+        <h4>Фрукты</h4>
+        <ul><li>яблоки, бананы, апельсины, мандарины, груши</li></ul>
+      </div>
+      <hr>
+      <div class="cat-yellow">
+        <div class="cat-label">⚠️ ЖЁЛТАЯ КАТЕГОРИЯ — Контролировать количество</div>
+        <p>🟡 сыр, сметана, хлеб, пельмени, сосиски, колбаса, мороженое, Kinder Pingui, шоколад</p>
+      </div>
+      <hr>
+      <div class="cat-red">
+        <div class="cat-label">❌ КРАСНАЯ КАТЕГОРИЯ — Не запрещено, но легко переесть</div>
+        <p>🔴 чипсы, сухарики, майонезные салаты, сладкая газировка, большие упаковки печенья, алкогольные закуски, фастфуд несколько раз в неделю</p>
+      </div>
+      <hr>
+      <h3>Итог после 30 разделов</h3>
+      <p>На этом этапе руководство уже охватывает практически все основные аспекты похудения под вашу ситуацию:</p>
+      <p>✅ питание ✅ продукты ✅ рецепты ✅ meal prep ✅ супы ✅ командировки ✅ работа водителем ✅ сладости ✅ алкоголь ✅ срывы ✅ плато ✅ вечерний голод ✅ вода ✅ ходьба ✅ удержание веса ✅ закупки ✅ меню на 14 дней</p>
+    `,
+    31: `
+      <h3>Этот раздел нужен не для подсчёта калорий.</h3>
+      <p>Он нужен для развития интуиции.</p>
+      <p>Через несколько месяцев вы автоматически начнёте понимать:</p>
+      <ul>
+        <li>где мало калорий;</li>
+        <li>где много калорий;</li>
+        <li>где скрытые калории.</li>
+      </ul>
+      <hr>
+      <h3>Белковые продукты</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Продукт</th><th>Калории на 100 г</th></tr></thead>
+          <tbody>
+            <tr><td>Куриная грудка</td><td>110–120</td></tr>
+            <tr><td>Куриное бедро без кожи</td><td>150–180</td></tr>
+            <tr><td>Индейка</td><td>110–140</td></tr>
+            <tr><td>Говядина постная</td><td>150–180</td></tr>
+            <tr><td>Тунец в собственном соку</td><td>100–120</td></tr>
+            <tr><td>Минтай</td><td>70–90</td></tr>
+            <tr><td>Хек</td><td>80–100</td></tr>
+            <tr><td>Красная рыба</td><td>180–230</td></tr>
+            <tr><td>Скумбрия</td><td>200–260</td></tr>
+            <tr><td>Яйца</td><td>70–80 за штуку</td></tr>
+            <tr><td>Творог 5%</td><td>110–130</td></tr>
+            <tr><td>Греческий йогурт</td><td>60–90</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <hr>
+      <h3>Крупы (сухой продукт)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Продукт</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>Рис</td><td>~350</td></tr>
+            <tr><td>Гречка</td><td>~330</td></tr>
+            <tr><td>Булгур</td><td>~340</td></tr>
+            <tr><td>Овсянка</td><td>~360</td></tr>
+            <tr><td>Макароны</td><td>~340</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>В готовом виде</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Продукт</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>Рис</td><td>110–130</td></tr>
+            <tr><td>Гречка</td><td>100–120</td></tr>
+            <tr><td>Булгур</td><td>100–120</td></tr>
+            <tr><td>Макароны</td><td>120–150</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <hr>
+      <h3>Овощи</h3>
+      <p>Большинство овощей: 20–50 ккал на 100 г.</p>
+      <p>Поэтому овощи почти никогда не являются причиной набора веса.</p>
+      <hr>
+      <h3>Фрукты</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Продукт</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>Яблоко</td><td>50</td></tr>
+            <tr><td>Банан</td><td>90</td></tr>
+            <tr><td>Апельсин</td><td>40–50</td></tr>
+            <tr><td>Груша</td><td>50–60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <hr>
+      <h3>Популярные блюда</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Блюдо</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>Борщ</td><td>40–70</td></tr>
+            <tr><td>Куриный суп</td><td>40–70</td></tr>
+            <tr><td>Гороховый суп</td><td>60–100</td></tr>
+            <tr><td>Плов</td><td>180–250</td></tr>
+            <tr><td>Гречка с мясом</td><td>140–220</td></tr>
+            <tr><td>Тушёная капуста с мясом</td><td>100–180</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <hr>
+      <h3>Опасные продукты по калорийности</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Продукт</th><th>Калории</th></tr></thead>
+          <tbody>
+            <tr><td>Масло</td><td>~900</td></tr>
+            <tr><td>Майонез</td><td>~600–700</td></tr>
+            <tr><td>Орехи</td><td>~550–700</td></tr>
+            <tr><td>Сыр</td><td>~300–400</td></tr>
+            <tr><td>Колбаса</td><td>~250–450</td></tr>
+            <tr><td>Чипсы</td><td>~500–600</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    32: `
+      <h3>Главная цель завтрака:</h3>
+      <ul>
+        <li>белок;</li>
+        <li>сытость;</li>
+        <li>простота.</li>
+      </ul>
+      <hr>
+      <div class="table-wrapper">
+        <table>
+          <tbody>
+            <tr><td>1.</td><td>Омлет из 3 яиц</td></tr>
+            <tr><td>2.</td><td>Омлет из 4 яиц</td></tr>
+            <tr><td>3.</td><td>Омлет + сыр</td></tr>
+            <tr><td>4.</td><td>Омлет + помидоры</td></tr>
+            <tr><td>5.</td><td>Яичница из 3 яиц</td></tr>
+            <tr><td>6.</td><td>Яйца + хлеб</td></tr>
+            <tr><td>7.</td><td>Яйца + сыр</td></tr>
+            <tr><td>8.</td><td>Творог 200 г</td></tr>
+            <tr><td>9.</td><td>Творог + банан</td></tr>
+            <tr><td>10.</td><td>Творог + яблоко</td></tr>
+            <tr><td>11.</td><td>Творог + йогурт</td></tr>
+            <tr><td>12.</td><td>Творог + мёд</td></tr>
+            <tr><td>13.</td><td>Овсянка</td></tr>
+            <tr><td>14.</td><td>Овсянка + яйца</td></tr>
+            <tr><td>15.</td><td>Овсянка + банан</td></tr>
+            <tr><td>16.</td><td>Греческий йогурт</td></tr>
+            <tr><td>17.</td><td>Йогурт + банан</td></tr>
+            <tr><td>18.</td><td>Йогурт + яблоко</td></tr>
+            <tr><td>19.</td><td>Кефир + банан</td></tr>
+            <tr><td>20.</td><td>Кефир + хлеб</td></tr>
+            <tr><td>21.</td><td>Тунец + хлеб</td></tr>
+            <tr><td>22.</td><td>Тунец + яйца</td></tr>
+            <tr><td>23.</td><td>Остатки плова</td></tr>
+            <tr><td>24.</td><td>Остатки гречки с мясом</td></tr>
+            <tr><td>25.</td><td>Остатки риса с курицей</td></tr>
+            <tr><td>26.</td><td>Бутерброд с сыром и яйцом</td></tr>
+            <tr><td>27.</td><td>Бутерброд с тунцом</td></tr>
+            <tr><td>28.</td><td>Сырники (домашние)</td></tr>
+            <tr><td>29.</td><td>Ленивые сырники</td></tr>
+            <tr><td>30.</td><td>Омлет с овощной смесью</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <hr>
+      <h3>Важный вывод</h3>
+      <p>Не нужно искать “идеальный завтрак”.</p>
+      <p>Нужно иметь 5–10 любимых вариантов.</p>
+    `,
+    33: `
+      <h3>Обед — главный приём пищи для контроля голода.</h3>
+      <hr>
+      <div class="table-wrapper">
+        <table>
+          <tbody>
+            <tr><td>1.</td><td>Курица + рис</td></tr>
+            <tr><td>2.</td><td>Курица + гречка</td></tr>
+            <tr><td>3.</td><td>Индейка + булгур</td></tr>
+            <tr><td>4.</td><td>Индейка + рис</td></tr>
+            <tr><td>5.</td><td>Говядина + гречка</td></tr>
+            <tr><td>6.</td><td>Тунец + рис</td></tr>
+            <tr><td>7.</td><td>Минтай + картофель</td></tr>
+            <tr><td>8.</td><td>Хек + рис</td></tr>
+            <tr><td>9.</td><td>Плов</td></tr>
+            <tr><td>10.</td><td>Ленивый плов</td></tr>
+            <tr><td>11.</td><td>Тушёная капуста + мясо</td></tr>
+            <tr><td>12.</td><td>Фасоль + мясо</td></tr>
+            <tr><td>13.</td><td>Макароны + курица</td></tr>
+            <tr><td>14.</td><td>Макароны + индейка</td></tr>
+            <tr><td>15.</td><td>Гречка + фарш</td></tr>
+            <tr><td>16.</td><td>Рис + фарш</td></tr>
+            <tr><td>17.</td><td>Борщ</td></tr>
+            <tr><td>18.</td><td>Щи</td></tr>
+            <tr><td>19.</td><td>Гороховый суп</td></tr>
+            <tr><td>20.</td><td>Рассольник</td></tr>
+            <tr><td>21.</td><td>Куриный суп</td></tr>
+            <tr><td>22.</td><td>Рыбный суп</td></tr>
+            <tr><td>23.</td><td>Овощное рагу + мясо</td></tr>
+            <tr><td>24.</td><td>Картофель + курица</td></tr>
+            <tr><td>25.</td><td>Картофель + рыба</td></tr>
+            <tr><td>26.</td><td>Голубцы</td></tr>
+            <tr><td>27.</td><td>Перец фаршированный</td></tr>
+            <tr><td>28.</td><td>Тефтели + рис</td></tr>
+            <tr><td>29.</td><td>Курица + овощная смесь</td></tr>
+            <tr><td>30.</td><td>Шаурма домашняя</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    34: `
+      <h3>Цель ужина:</h3>
+      <ul>
+        <li>не ложиться голодным;</li>
+        <li>не переедать.</li>
+      </ul>
+      <hr>
+      <div class="table-wrapper">
+        <table>
+          <tbody>
+            <tr><td>1.</td><td>Творог</td></tr>
+            <tr><td>2.</td><td>Творог + банан</td></tr>
+            <tr><td>3.</td><td>Творог + яблоко</td></tr>
+            <tr><td>4.</td><td>Творог + йогурт</td></tr>
+            <tr><td>5.</td><td>Омлет из 3 яиц</td></tr>
+            <tr><td>6.</td><td>Омлет из 4 яиц</td></tr>
+            <tr><td>7.</td><td>Омлет + сыр</td></tr>
+            <tr><td>8.</td><td>Омлет + овощи</td></tr>
+            <tr><td>9.</td><td>Тунец</td></tr>
+            <tr><td>10.</td><td>Тунец + салат</td></tr>
+            <tr><td>11.</td><td>Курица + овощи</td></tr>
+            <tr><td>12.</td><td>Рыба + овощи</td></tr>
+            <tr><td>13.</td><td>Минтай + овощи</td></tr>
+            <tr><td>14.</td><td>Хек + овощи</td></tr>
+            <tr><td>15.</td><td>Кефир + творог</td></tr>
+            <tr><td>16.</td><td>Кефир + банан</td></tr>
+            <tr><td>17.</td><td>Йогурт + яблоко</td></tr>
+            <tr><td>18.</td><td>Салат + курица</td></tr>
+            <tr><td>19.</td><td>Салат + тунец</td></tr>
+            <tr><td>20.</td><td>Борщ</td></tr>
+            <tr><td>21.</td><td>Щи</td></tr>
+            <tr><td>22.</td><td>Куриный суп</td></tr>
+            <tr><td>23.</td><td>Гороховый суп</td></tr>
+            <tr><td>24.</td><td>Тушёная капуста</td></tr>
+            <tr><td>25.</td><td>Капуста + курица</td></tr>
+            <tr><td>26.</td><td>Гречка + яйца</td></tr>
+            <tr><td>27.</td><td>Рис + яйца</td></tr>
+            <tr><td>28.</td><td>Рыбные котлеты</td></tr>
+            <tr><td>29.</td><td>Варёные яйца + овощи</td></tr>
+            <tr><td>30.</td><td>Остатки meal prep</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `,
+    35: `
+      <h3>Это уже не про диету.</h3>
+      <p>Это про систему.</p>
+      <hr>
+      <h3>Месяц 1</h3>
+      <p>Цель: 89 → 87 кг</p>
+      <p>Основные задачи:</p>
+      <ul>
+        <li>наладить meal prep;</li>
+        <li>увеличить воду;</li>
+        <li>начать регулярно взвешиваться.</li>
+      </ul>
+      <hr>
+      <h3>Месяц 2</h3>
+      <p>Цель: 87 → 85 кг</p>
+      <p>Основные задачи:</p>
+      <ul>
+        <li>уменьшить количество алкоголя;</li>
+        <li>убрать часть полуфабрикатов.</li>
+      </ul>
+      <hr>
+      <h3>Месяц 3</h3>
+      <p>Цель: 85 → 83 кг</p>
+      <p>Основные задачи:</p>
+      <ul>
+        <li>стабилизировать питание;</li>
+        <li>увеличить шаги.</li>
+      </ul>
+      <hr>
+      <h3>Месяц 4</h3>
+      <p>Цель: 83 → 81 кг</p>
+      <hr>
+      <h3>Месяц 5</h3>
+      <p>Цель: 81 → 79 кг</p>
+      <hr>
+      <h3>Месяц 6</h3>
+      <p>Цель: 79 → 77 кг</p>
+      <hr>
+      <h3>Месяц 7</h3>
+      <p>Цель: 77 → 76 кг</p>
+      <p>Основная цель достигнута.</p>
+      <hr>
+      <h3>Месяцы 8–12</h3>
+      <p>Период удержания.</p>
+      <p>Главная задача: не похудеть ещё сильнее.</p>
+      <p>Главная задача: не вернуться к 89 кг.</p>
+      <hr>
+      <h3>Контрольные точки</h3>
+      <div class="advice-block advice-tip">
+        <span class="advice-icon">🏁</span>
+        <div class="advice-content">
+          <div class="advice-title">Вес 85 кг</div>
+          <div class="advice-text">Первая серьёзная победа.</div>
+        </div>
+      </div>
+      <div class="advice-block advice-important">
+        <span class="advice-icon">✨</span>
+        <div class="advice-content">
+          <div class="advice-title">Вес 80 кг</div>
+          <div class="advice-text">Будет заметное изменение внешнего вида.</div>
+        </div>
+      </div>
+      <div class="advice-block advice-hack">
+        <span class="advice-icon">🎯</span>
+        <div class="advice-content">
+          <div class="advice-title">Вес 76 кг</div>
+          <div class="advice-text">Возврат к весу, который уже был у вас раньше.</div>
+        </div>
+      </div>
+      <div class="advice-block advice-warning">
+        <span class="advice-icon">🚀</span>
+        <div class="advice-content">
+          <div class="advice-title">Вес 72–74 кг</div>
+          <div class="advice-text">Дополнительная цель. Не обязательная.</div>
+        </div>
+      </div>
+    `
+  };
+
+  // ===== GENERATE SECTIONS =====
+  const tocGrid = document.getElementById('toc-grid');
+  const sidebarNav = document.getElementById('sidebar-nav');
+  const sectionsDiv = document.getElementById('sections');
+
+  sections.forEach(function(sec) {
+    const id = 'section-' + sec.num;
+
+    // TOC
+    const tocLink = document.createElement('a');
+    tocLink.href = '#' + id;
+    tocLink.innerHTML = '<span class="toc-num">' + sec.num + '</span> ' + sec.title;
+    tocGrid.appendChild(tocLink);
+
+    // Sidebar
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.innerHTML = '<span class="nav-num">' + sec.num + '</span> ' + sec.title;
+    li.appendChild(a);
+    sidebarNav.appendChild(li);
+
+    // Section
+    const section = document.createElement('div');
+    section.className = 'section';
+    section.id = id;
+    section.innerHTML =
+      '<div class="section-header">' +
+        '<h2><span class="sec-num">' + sec.num + '</span> ' + sec.title + '</h2>' +
+        '<span class="section-toggle">▼</span>' +
+      '</div>' +
+      '<div class="section-body">' +
+        '<div class="section-content">' +
+          (contentData[sec.num] || '<p>Текст раздела временно отсутствует.</p>') +
+        '</div>' +
+        '<div class="back-to-top">' +
+          '<button onclick="document.getElementById(\'toc\').scrollIntoView({behavior:\'smooth\'})">↑ Наверх</button>' +
+        '</div>' +
+      '</div>';
+    sectionsDiv.appendChild(section);
+  });
+
+  // ===== SECTION TOGGLE =====
+  document.querySelectorAll('.section-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      this.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ===== EXPAND ALL =====
+  document.getElementById('btn-expand-all').addEventListener('click', function() {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.add('open'); });
+  });
+
+  // ===== COLLAPSE ALL =====
+  document.getElementById('btn-collapse-all').addEventListener('click', function() {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('open'); });
+  });
+
+  // ===== THEME TOGGLE =====
+  const btnTheme = document.getElementById('btn-theme');
+  let isDark = false;
+
+  // Check saved theme
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    btnTheme.innerHTML = '<span>☀️</span><span class="btn-text">Тема</span>';
+    isDark = true;
+  }
+
+  btnTheme.addEventListener('click', function() {
+    isDark = !isDark;
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      this.innerHTML = '<span>☀️</span><span class="btn-text">Тема</span>';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      this.innerHTML = '<span>🌙</span><span class="btn-text">Тема</span>';
+      localStorage.setItem('theme', 'light');
+    }
+  });
+
+  // ===== PRINT =====
+  document.getElementById('btn-print').addEventListener('click', function() {
+    // Expand all sections before printing
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.add('open'); });
+    setTimeout(function() { window.print(); }, 300);
+  });
+
+  // ===== PROGRESS BAR =====
+  window.addEventListener('scroll', function() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = progress + '%';
+
+    // Float top button
+    var floatBtn = document.getElementById('float-top');
+    if (scrollTop > 600) {
+      floatBtn.classList.add('visible');
+    } else {
+      floatBtn.classList.remove('visible');
+    }
+
+    // Active sidebar link
+    updateActiveLink();
+  });
+
+  // ===== ACTIVE SIDEBAR LINK =====
+  function updateActiveLink() {
+    var links = document.querySelectorAll('#sidebar-nav a');
+    var scrollPos = window.scrollY + 100;
+
+    links.forEach(function(link) {
+      link.classList.remove('active');
+      var target = document.querySelector(link.getAttribute('href'));
+      if (target && target.offsetTop <= scrollPos) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  // ===== FLOAT TO TOP =====
+  document.getElementById('float-top').addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ===== MOBILE MENU =====
+  var menuToggle = document.getElementById('menu-toggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('sidebar-overlay');
+
+  menuToggle.addEventListener('click', function() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+  });
+
+  overlay.addEventListener('click', function() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+  });
+
+  // Close sidebar on link click (mobile)
+  document.querySelectorAll('#sidebar-nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      if (window.innerWidth <= 1024) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+      }
+    });
+  });
+
+  // ===== SEARCH =====
+  var searchInput = document.getElementById('search-input');
+  var searchResults = document.getElementById('search-results');
+
+  searchInput.addEventListener('input', function() {
+    var query = this.value.trim().toLowerCase();
+    searchResults.innerHTML = '';
+
+    if (query.length < 2) {
+      searchResults.classList.remove('active');
+      return;
+    }
+
+    var results = [];
+    document.querySelectorAll('.section').forEach(function(section) {
+      var content = section.querySelector('.section-content');
+      var header = section.querySelector('.section-header h2');
+      if (!content || !header) return;
+
+      var text = content.textContent.toLowerCase();
+      var title = header.textContent;
+      var sectionNum = section.id.replace('section-', '');
+
+      if (text.indexOf(query) !== -1 || title.toLowerCase().indexOf(query) !== -1) {
+        var idx = text.indexOf(query);
+        var start = Math.max(0, idx - 40);
+        var end = Math.min(text.length, idx + query.length + 60);
+        var snippet = content.textContent.substring(start, end);
+
+        results.push({
+          section: header.textContent,
+          text: snippet,
+          query: query,
+          id: section.id
+        });
+      }
+    });
+
+    if (results.length === 0) {
+      searchResults.innerHTML = '<div class="search-result-item" style="color:var(--text-secondary)">Ничего не найдено</div>';
+    } else {
+      results.forEach(function(r) {
+        var item = document.createElement('div');
+        item.className = 'search-result-item';
+        var highlighted = r.text.replace(new RegExp('(' + r.query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+        item.innerHTML = '<div class="search-result-section">' + r.section + '</div><div class="search-result-text">' + highlighted + '</div>';
+        item.addEventListener('click', function() {
+          var target = document.getElementById(r.id);
+          if (target) {
+            target.classList.add('open');
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          searchResults.classList.remove('active');
+          searchInput.value = '';
+        });
+        searchResults.appendChild(item);
+      });
+    }
+
+    searchResults.classList.add('active');
+  });
+
+  // Close search results on outside click
+  document.addEventListener('click', function(e) {
+    if (!document.getElementById('search-box').contains(e.target)) {
+      searchResults.classList.remove('active');
+    }
+  });
+
+  // ===== SMOOTH SCROLL FOR TOC LINKS =====
+  document.querySelectorAll('#toc a, #sidebar-nav a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var targetId = this.getAttribute('href').substring(1);
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('open');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
